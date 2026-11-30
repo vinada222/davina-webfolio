@@ -170,23 +170,58 @@ function renderProjectGrid(containerId, projects){
       if (!loaderEl) return;
 
       const navigation = performance.getEntriesByType('navigation')[0];
-      const isHomeRefresh = navigation?.type === 'reload'
-        && (window.location.hash === '' || window.location.hash === '#home');
-      if (!isHomeRefresh){
+      if (navigation && navigation.type === 'back_forward'){
         loaderEl.remove();
         return;
       }
 
-      const minDisplayTime = 3000; // ms — always shown at least this long
+      const progressDuration = 5000;
+      const minDisplayTime = 5000;
       const shownAt = Date.now();
+      const progressFillEl = loaderEl.querySelector('.loader-progress-fill');
+      const progressLabelEl = document.getElementById('loaderPercent');
+      const statusEl = document.getElementById('loaderStatus');
+      const progressBarEl = document.getElementById('loaderProgress');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let progressFrame = null;
+
+      function setProgress(value){
+        const progress = Math.round(value);
+        if (progressFillEl) progressFillEl.style.width = `${progress}%`;
+        if (progressLabelEl) progressLabelEl.textContent = `${progress}%`;
+        if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(progress));
+      }
+
+      if (prefersReducedMotion){
+        setProgress(90);
+      } else {
+        const progressStartedAt = performance.now();
+        function animateProgress(now){
+          const progress = Math.min((now - progressStartedAt) / progressDuration, 1);
+          setProgress(progress * 90);
+          if (progress < 1){
+            progressFrame = window.requestAnimationFrame(animateProgress);
+          }
+        }
+        progressFrame = window.requestAnimationFrame(animateProgress);
+      }
 
       function hideLoader(){
-        const elapsed = Date.now() - shownAt;
-        const wait = Math.max(0, minDisplayTime - elapsed);
-        setTimeout(() => {
+        const remaining = Math.max(0, minDisplayTime - (Date.now() - shownAt));
+        if (remaining > 0){
+          window.setTimeout(hideLoader, remaining);
+          return;
+        }
+
+        if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
+        setProgress(100);
+        if (statusEl) statusEl.textContent = 'READY';
+        loaderEl.classList.add('is-loaded');
+
+        window.setTimeout(() => {
           loaderEl.classList.add('is-hidden');
-          setTimeout(() => loaderEl.remove(), 550); // clean up after fade-out
-        }, wait);
+          window.setTimeout(() => loaderEl.remove(), 550);
+        }, 350);
       }
 
       if (document.readyState === 'complete') {
