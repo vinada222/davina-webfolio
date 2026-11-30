@@ -370,6 +370,15 @@ document.querySelectorAll('.proj-card-static').forEach(el => {
 const backToTopBtn = document.getElementById('backToTop');
 if (backToTopBtn){
   backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const homeSection = document.getElementById('home');
+    if (!homeSection) return;
+
+    setActiveNav('home');
+    scrollToSection(homeSection, () => {
+      focusSection(homeSection);
+      if (window.location.hash !== '#home'){
+        window.history.pushState(null, '', '#home');
+      }
+    });
   });
 }
