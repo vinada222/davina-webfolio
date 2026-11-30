@@ -67,49 +67,63 @@ const artworks = [
   {
     layout: 'folder',
     photos: [
-      { src: './photos/VisitBooth1.png', alt: 'Visit Our Booth poster for the Computer Students’ Society' },
-      { src: './photos/VisitBooth2.png', alt: 'Activities poster for the Computer Students’ Society booth' }
+      { src: './photos/VisitBooth1.png', thumbnailSrc: './photos/gallery-thumbnails/VisitBooth1.webp', displaySrc: './photos/gallery-display/VisitBooth1.webp', alt: 'Visit Our Booth poster for the Computer Students’ Society' },
+      { src: './photos/VisitBooth2.png', thumbnailSrc: './photos/gallery-thumbnails/VisitBooth2.webp', displaySrc: './photos/gallery-display/VisitBooth2.webp', alt: 'Activities poster for the Computer Students’ Society booth' }
     ]
   },
   {
     layout: 'folder',
     photos: [
-      { src: './photos/AKWE1.png', alt: 'Acquaintance Party dress code poster' },
-      { src: './photos/AKWE2.png', alt: 'Acquaintance Party dress code guidelines poster' }
+      { src: './photos/AKWE1.png', thumbnailSrc: './photos/gallery-thumbnails/AKWE1.webp', displaySrc: './photos/gallery-display/AKWE1.webp', alt: 'Acquaintance Party dress code poster' },
+      { src: './photos/AKWE2.png', thumbnailSrc: './photos/gallery-thumbnails/AKWE2.webp', displaySrc: './photos/gallery-display/AKWE2.webp', alt: 'Acquaintance Party dress code guidelines poster' }
     ]
   },
   {
     layout: 'single',
     photos: [
-      { src: './photos/AKWE3.png', alt: 'Acquaintance Party poster' }
+      { src: './photos/AKWE3.png', thumbnailSrc: './photos/gallery-thumbnails/AKWE3.webp', displaySrc: './photos/gallery-display/AKWE3.webp', alt: 'Acquaintance Party poster' }
     ]
   },
   {
     layout: 'folder-portrait',
     photos: [
-      { src: './photos/REGIS1.png', alt: 'Registration poster', width: 3373, height: 4770 },
-      { src: './photos/REGIS2.png', alt: 'Registration details poster', width: 4961, height: 7016 }
+      { src: './photos/REGIS1.png', thumbnailSrc: './photos/gallery-thumbnails/REGIS1.webp', displaySrc: './photos/gallery-display/REGIS1.webp', alt: 'Registration poster', width: 3373, height: 4770 },
+      { src: './photos/REGIS2.png', thumbnailSrc: './photos/gallery-thumbnails/REGIS2.webp', displaySrc: './photos/gallery-display/REGIS2.webp', alt: 'Registration details poster', width: 4961, height: 7016 }
     ]
   },
   {
     layout: 'single-wide',
     preserveAspectRatio: true,
     photos: [
-      { src: './photos/AKWE HEADER.png', alt: 'Acquaintance Party header', width: 5040, height: 2835 }
+      { src: './photos/AKWE HEADER.png', thumbnailSrc: './photos/gallery-thumbnails/AKWE-HEADER.webp', displaySrc: './photos/gallery-display/AKWE-HEADER.webp', alt: 'Acquaintance Party header', width: 5040, height: 2835 }
     ]
   },
   {
     layout: 'single-wide-right',
     preserveAspectRatio: true,
     photos: [
-      { src: './photos/CSSUni.png', alt: 'Computer Students’ Society university artwork', width: 18192, height: 12128 }
+      { src: './photos/CSSUni.png', thumbnailSrc: './photos/gallery-thumbnails/CSSUni.webp', displaySrc: './photos/gallery-display/CSSUni.webp', alt: 'Computer Students’ Society university artwork', width: 18192, height: 12128 }
+    ]
+  },
+  {
+    layout: 'single-wide-right-after',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/gallery-display/Collar.png', thumbnailSrc: './photos/gallery-thumbnails/Collar.webp', displaySrc: './photos/gallery-display/Collar.webp', alt: 'Computer Students’ Society collar design mockup', width: 1602, height: 1080 }
     ]
   },
   {
     layout: 'single-portrait',
     preserveAspectRatio: true,
     photos: [
-      { src: './photos/CLOSING REGISTRATION.png', alt: 'Closing registration poster', width: 4961, height: 7016 }
+      { src: './photos/CLOSING REGISTRATION.png', thumbnailSrc: './photos/gallery-thumbnails/CLOSING-REGISTRATION.webp', displaySrc: './photos/gallery-display/CLOSING-REGISTRATION.webp', alt: 'Closing registration poster', width: 4961, height: 7016 }
+    ]
+  },
+  {
+    layout: 'single-portrait-after',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/gallery-display/CtrlAltExcel Teaser.png', thumbnailSrc: './photos/gallery-thumbnails/CtrlAltExcel-Teaser.webp', displaySrc: './photos/gallery-display/CtrlAltExcel-Teaser.webp', alt: 'CtrlAltExcel teaser graphic', width: 1080, height: 1350 }
     ]
   }
 ];
@@ -137,9 +151,19 @@ function createPhotoButton(photo, photoIndex, artworkNumber, photos, className){
   );
 
   const image = document.createElement('img');
-  image.src = photo.src;
   image.alt = '';
   image.loading = 'lazy';
+  image.decoding = 'async';
+  image.addEventListener('error', () => {
+    if (photo.thumbnailSrc && image.dataset.fallbackAttempted !== 'true'){
+      image.dataset.fallbackAttempted = 'true';
+      console.warn('Optimized gallery thumbnail failed to load; using the original image.', photo.thumbnailSrc);
+      image.src = photo.src;
+      return;
+    }
+    console.error('Gallery thumbnail could not be loaded.', image.currentSrc || image.src);
+  });
+  image.src = photo.thumbnailSrc || photo.src;
   button.appendChild(image);
   button.addEventListener('click', () => openPhotoViewer(photoIndex, button, photos));
   return button;
@@ -194,6 +218,8 @@ const photoLightbox = document.getElementById('photoLightbox');
 const lightboxImage = document.getElementById('lightboxImage');
 const lightboxCounter = document.getElementById('lightboxCounter');
 const lightboxViewer = document.getElementById('lightboxViewer');
+const previousPhotoButton = document.getElementById('previousPhoto');
+const nextPhotoButton = document.getElementById('nextPhoto');
 let currentPhoto = 0;
 let zoomLevel = 1;
 let panX = 0;
@@ -210,7 +236,11 @@ function updateZoom(){
 function showPhoto(index){
   currentPhoto = (index + activePhotos.length) % activePhotos.length;
   const photo = activePhotos[currentPhoto];
-  lightboxImage.src = photo.src;
+  const hasMultiplePhotos = activePhotos.length > 1;
+  previousPhotoButton.hidden = !hasMultiplePhotos;
+  nextPhotoButton.hidden = !hasMultiplePhotos;
+  delete lightboxImage.dataset.fallbackAttempted;
+  lightboxImage.src = photo.displaySrc || photo.src;
   lightboxImage.alt = photo.alt;
   lightboxCounter.textContent = `Photo ${currentPhoto + 1} of ${activePhotos.length}`;
   zoomLevel = 1;
@@ -218,6 +248,17 @@ function showPhoto(index){
   panY = 0;
   updateZoom();
 }
+
+lightboxImage.addEventListener('error', () => {
+  const photo = activePhotos[currentPhoto];
+  if (photo.displaySrc && lightboxImage.dataset.fallbackAttempted !== 'true'){
+    lightboxImage.dataset.fallbackAttempted = 'true';
+    console.warn('Optimized lightbox image failed to load; using the original image.', photo.displaySrc);
+    lightboxImage.src = photo.src;
+    return;
+  }
+  console.error('Gallery artwork could not be loaded.', lightboxImage.currentSrc || lightboxImage.src);
+});
 
 function changeZoom(amount){
   zoomLevel = Math.min(4, Math.max(1, zoomLevel + amount));
@@ -228,8 +269,8 @@ function changeZoom(amount){
   updateZoom();
 }
 
-document.getElementById('previousPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1));
-document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
+previousPhotoButton.addEventListener('click', () => showPhoto(currentPhoto - 1));
+nextPhotoButton.addEventListener('click', () => showPhoto(currentPhoto + 1));
 document.getElementById('closeLightbox').addEventListener('click', () => photoLightbox.close());
 
 photoLightbox.addEventListener('close', () => {

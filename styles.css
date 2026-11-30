@@ -134,7 +134,7 @@
 .certifications-placeholder{
   margin-top: 34px;
   background: rgba(255,255,255,0.02);
-  border: none;
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 46px 30px;
 }
@@ -507,9 +507,9 @@ body.light-mode .certifications-placeholder{
     text-align: center;
   }
 
-  .projects-panel{
-    /* Tune the beam palette, border thickness, and loop speed here.
-       Adjust the conic-gradient stop angles below to change streak length. */
+  /* Tune the beam palette, border thickness, speed, and gradient stops here. */
+  .projects-panel,
+  .certifications-placeholder{
     --project-beam-pink: #FF7396;
     --project-beam-soft-pink: #FFB8C9;
     --project-beam-white: #FFFFFF;
@@ -517,13 +517,17 @@ body.light-mode .certifications-placeholder{
     --project-beam-speed: 5s;
     position: relative;
     isolation: isolate;
+  }
+  .projects-panel{
     background: rgba(255,255,255,0.03);
     border: 1px solid var(--line);
     border-radius: 20px;
     padding: 32px 24px 40px;
   }
   .projects-panel::before,
-  .projects-panel::after{
+  .projects-panel::after,
+  .certifications-placeholder::before,
+  .certifications-placeholder::after{
     content: "";
     position: absolute;
     inset: -1px;
@@ -550,10 +554,12 @@ body.light-mode .certifications-placeholder{
     pointer-events: none;
     animation: project-panel-beam var(--project-beam-speed) linear infinite;
   }
-  .projects-panel::before{
+  .projects-panel::before,
+  .certifications-placeholder::before{
     z-index: -1;
   }
-  .projects-panel::after{
+  .projects-panel::after,
+  .certifications-placeholder::after{
     z-index: -2;
     filter: blur(7px);
     opacity: 0.7;
@@ -563,7 +569,9 @@ body.light-mode .certifications-placeholder{
   }
   @media (prefers-reduced-motion: reduce){
     .projects-panel::before,
-    .projects-panel::after{ animation-duration: 8s; }
+    .projects-panel::after,
+    .certifications-placeholder::before,
+    .certifications-placeholder::after{ animation-duration: 8s; }
   }
   .panel-eyebrow{
     display:block;
