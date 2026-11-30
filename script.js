@@ -285,6 +285,42 @@ document.querySelectorAll('.skill-card').forEach(item => {
   });
 });
 
+document.querySelectorAll('.tool-grid').forEach(grid => {
+  const cards = grid.querySelectorAll('.tool-card');
+  let pointerX = 0;
+  let pointerY = 0;
+  let animationFrame = null;
+
+  // Update every card so nearby borders can catch the same pointer spotlight.
+  grid.addEventListener('mousemove', event => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (animationFrame !== null) return;
+
+    animationFrame = requestAnimationFrame(() => {
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = pointerX - rect.left;
+        const y = pointerY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+      animationFrame = null;
+    });
+  });
+
+  grid.addEventListener('mouseleave', () => {
+    if (animationFrame !== null){
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+    cards.forEach(card => {
+      card.style.removeProperty('--mouse-x');
+      card.style.removeProperty('--mouse-y');
+    });
+  });
+});
+
 // Make static project cards open their link when clicked (except when clicking an inner link)
 document.querySelectorAll('.proj-card-static').forEach(el => {
   const url = el.dataset.projectUrl;
