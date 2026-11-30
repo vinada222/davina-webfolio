@@ -42,7 +42,7 @@
     const angle = Math.random() * Math.PI * 2;
     const speed = (0.015 + Math.random() * 0.045) * motionScale;
     const isStar = Math.random() < sparkleRatio;
-    const size = isStar ? 3 + Math.random() * 5 : 1.2 + Math.random() * 2.2;
+    const size = isStar ? 4 + Math.random() * 6 : 1.5 + Math.random() * 2.6;
 
     particles.push({
       x: x + (Math.random() - 0.5) * 10,
@@ -107,7 +107,7 @@
       context.globalAlpha = fade * twinkle;
       context.fillStyle = `rgb(${red}, ${green}, ${blue})`;
       context.shadowColor = `rgba(${red}, ${green}, ${blue}, 0.8)`;
-      context.shadowBlur = size * (particle.isStar ? 3.5 : 2.5);
+      context.shadowBlur = size * (particle.isStar ? 3.8 : 2.8);
 
       if (particle.isStar){
         drawFourPointStar(particle.x, particle.y, size, particle.rotation);

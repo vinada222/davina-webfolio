@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Davina's Art | Graphic & UX/UI Designer & Front-End Developer Portfolio</title>
+<title>Davina's ArtBar | Graphic & UX/UI Designer & Front-End Developer Portfolio</title>
 
 <link rel="icon" type="image/png" sizes="32x32" href="./photos/palette.png">
 <link rel="icon" type="image/png" sizes="64x64" href="./photos/palette.png">
 <link rel="shortcut icon" type="image/png" href="./photos/palette.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="cursor-particles.css">
+<link rel="stylesheet" href="lanyard.bundle.css">
 </head>
 
 <body>
@@ -78,9 +79,7 @@
           </div>
         </div>
         <div class="hero-right">
-
-          <!-- profile photo -->
-          <img class="avatar-circle reveal" src="./photos/profile.jpg" alt="Davina Ligan">
+          <div id="lanyardRoot" class="lanyard-root" role="img" aria-label="Interactive ID card lanyard"></div>
         </div>
       </div>
     </div>
@@ -315,7 +314,7 @@
   </div>
 
   <div class="footer-bottom reveal">
-    <p>&copy; 2026 Davina's Portfolio. All rights reserved.</p>
+    <p>&copy; 2026 Davina's ArtBar. All rights reserved.</p>
     <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
@@ -324,6 +323,7 @@
 
   <script src="script.js"></script>
   <script src="cursor-particles.js"></script>
+  <script src="lanyard.bundle.js" defer></script>
   <script type="module" src="aurora.js"></script>
 </body>
 </html>
