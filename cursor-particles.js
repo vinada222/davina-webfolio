@@ -14,11 +14,13 @@
     [255, 184, 201],
     [255, 115, 150]
   ];
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionScale = prefersReducedMotion ? 0.45 : 1;
   const particles = [];
   const maxParticles = 180;
-  const spawnInterval = 24; // Lower this value to spawn particles more often.
-  const sparkleRatio = 0.35; // Raise this value to create more four-point stars.
-  const particleLifetime = 850; // Increase this value to lengthen the trail.
+  const spawnInterval = prefersReducedMotion ? 42 : 24; // Lower this value to spawn particles more often.
+  const sparkleRatio = prefersReducedMotion ? 0.14 : 0.35; // Raise this value to create more four-point stars.
+  const particleLifetime = prefersReducedMotion ? 700 : 850; // Increase this value to lengthen the trail.
   let viewportWidth = window.innerWidth;
   let viewportHeight = window.innerHeight;
   let pixelRatio = 1;
@@ -38,7 +40,7 @@
   function spawnParticle(x, y, bornAt){
     const color = colors[Math.floor(Math.random() * colors.length)];
     const angle = Math.random() * Math.PI * 2;
-    const speed = 0.015 + Math.random() * 0.045;
+    const speed = (0.015 + Math.random() * 0.045) * motionScale;
     const isStar = Math.random() < sparkleRatio;
     const size = isStar ? 3 + Math.random() * 5 : 1.2 + Math.random() * 2.2;
 
@@ -46,12 +48,12 @@
       x: x + (Math.random() - 0.5) * 10,
       y: y + (Math.random() - 0.5) * 10,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 0.018,
+      vy: Math.sin(angle) * speed - 0.018 * motionScale,
       size,
       color,
       isStar,
       rotation: Math.random() * Math.PI * 2,
-      rotationSpeed: (Math.random() - 0.5) * 0.003,
+      rotationSpeed: (Math.random() - 0.5) * 0.003 * motionScale,
       twinklePhase: Math.random() * Math.PI * 2,
       lifetime: particleLifetime * (0.75 + Math.random() * 0.5),
       bornAt
@@ -96,7 +98,8 @@
       particle.rotation += particle.rotationSpeed * delta;
 
       const fade = 1 - progress;
-      const twinkle = 0.7 + 0.3 * Math.sin(age * 0.018 + particle.twinklePhase);
+      const twinkleWave = Math.sin(age * 0.018 + particle.twinklePhase);
+      const twinkle = prefersReducedMotion ? 0.9 + 0.1 * twinkleWave : 0.7 + 0.3 * twinkleWave;
       const size = particle.size * (1 - progress * 0.65);
       const [red, green, blue] = particle.color;
 
@@ -129,7 +132,7 @@
     if (now - lastSpawnTime < spawnInterval) return;
     lastSpawnTime = now;
 
-    const count = 1 + Math.floor(Math.random() * 3);
+    const count = prefersReducedMotion ? 1 : 1 + Math.floor(Math.random() * 3);
     for (let index = 0; index < count; index += 1){
       spawnParticle(event.clientX, event.clientY, now);
     }
@@ -142,6 +145,5 @@
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas, { passive: true });
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
 })();

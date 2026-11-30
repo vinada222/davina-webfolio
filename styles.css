@@ -1,3 +1,9 @@
+@property --project-panel-angle{
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root{
     --bg-void: #0F0D0C;
     --bg-void-2: #171413;
@@ -502,10 +508,62 @@ body.light-mode .certifications-placeholder{
   }
 
   .projects-panel{
+    /* Tune the beam palette, border thickness, and loop speed here.
+       Adjust the conic-gradient stop angles below to change streak length. */
+    --project-beam-pink: #FF7396;
+    --project-beam-soft-pink: #FFB8C9;
+    --project-beam-white: #FFFFFF;
+    --project-beam-width: 1.75px;
+    --project-beam-speed: 5s;
+    position: relative;
+    isolation: isolate;
     background: rgba(255,255,255,0.03);
     border: 1px solid var(--line);
     border-radius: 20px;
     padding: 32px 24px 40px;
+  }
+  .projects-panel::before,
+  .projects-panel::after{
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: var(--project-beam-width);
+    background: conic-gradient(
+      from var(--project-panel-angle),
+      transparent 0deg 78deg,
+      rgba(255,255,255,0.14) 84deg,
+      var(--project-beam-white) 90deg,
+      var(--project-beam-white) 94deg,
+      rgba(255,255,255,0.16) 101deg,
+      transparent 111deg 260deg,
+      rgba(255,115,150,0.12) 270deg,
+      var(--project-beam-pink) 279deg,
+      var(--project-beam-soft-pink) 285deg,
+      var(--project-beam-pink) 291deg,
+      rgba(255,115,150,0.12) 300deg,
+      transparent 310deg 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: project-panel-beam var(--project-beam-speed) linear infinite;
+  }
+  .projects-panel::before{
+    z-index: -1;
+  }
+  .projects-panel::after{
+    z-index: -2;
+    filter: blur(7px);
+    opacity: 0.7;
+  }
+  @keyframes project-panel-beam{
+    to{ --project-panel-angle: 360deg; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .projects-panel::before,
+    .projects-panel::after{ animation-duration: 8s; }
   }
   .panel-eyebrow{
     display:block;
