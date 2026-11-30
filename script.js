@@ -176,13 +176,13 @@ function renderProjectGrid(containerId, projects){
       }
 
       const progressDuration = 5000;
-      const minDisplayTime = 5000;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minDisplayTime = progressDuration;
       const shownAt = Date.now();
       const progressFillEl = loaderEl.querySelector('.loader-progress-fill');
       const progressLabelEl = document.getElementById('loaderPercent');
       const statusEl = document.getElementById('loaderStatus');
       const progressBarEl = document.getElementById('loaderProgress');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let progressFrame = null;
 
       function setProgress(value){
@@ -198,7 +198,7 @@ function renderProjectGrid(containerId, projects){
         const progressStartedAt = performance.now();
         function animateProgress(now){
           const progress = Math.min((now - progressStartedAt) / progressDuration, 1);
-          setProgress(progress * 90);
+          setProgress(progress * 100);
           if (progress < 1){
             progressFrame = window.requestAnimationFrame(animateProgress);
           }
