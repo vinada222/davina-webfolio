@@ -376,6 +376,10 @@ nav a.active::after{
   grid-column: 2 / span 2;
   grid-row: 4;
 }
+.gallery-single-wide-right-next{
+  grid-column: 2 / span 2;
+  grid-row: 5;
+}
 .gallery-single-portrait{
   grid-column: 1;
   grid-row: 3;
@@ -386,7 +390,8 @@ nav a.active::after{
 }
 .gallery-single-wide .gallery-single-photo,
 .gallery-single-wide-right .gallery-single-photo,
-.gallery-single-wide-right-after .gallery-single-photo{
+.gallery-single-wide-right-after .gallery-single-photo,
+.gallery-single-wide-right-next .gallery-single-photo{
   width: 100%;
   margin: 0;
 }
@@ -726,6 +731,7 @@ body.light-mode #closeLightbox:active{
   .gallery-single-wide,
   .gallery-single-wide-right,
   .gallery-single-wide-right-after,
+  .gallery-single-wide-right-next,
   .gallery-single-portrait,
   .gallery-single-portrait-after{
     grid-column: auto;

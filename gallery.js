@@ -113,6 +113,13 @@ const artworks = [
     ]
   },
   {
+    layout: 'single-wide-right-next',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/gallery-thumbnails/PinMerch.png', thumbnailSrc: './photos/gallery-thumbnails/PinMerch.webp', displaySrc: './photos/gallery-display/PinMerch.webp', alt: 'Computer Students’ Society pin merchandise mockup', width: 1602, height: 1080 }
+    ]
+  },
+  {
     layout: 'single-portrait',
     preserveAspectRatio: true,
     photos: [
