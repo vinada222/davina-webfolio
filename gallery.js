@@ -27,6 +27,13 @@ const galleryProjects = {
     category: "Social Media Post, Carousels, & Stories",
     panelEyebrow: "GD INTERNSHIP WORKS",
     panelHeading: "Social Media Post, Carousels, & Stories"
+  },
+  'beauty-pout': {
+    title: "Beauty Pout",
+    desc: "Advertising graphics on launching their lip cosmetic products and creating special promos, tutorials, and photoshoots.",
+    category: "Social Media Carousels",
+    panelEyebrow: "GD INTERNSHIP WORKS",
+    panelHeading: "Social Media Post, Carousels, & Stories"
   }
 };
 
@@ -87,6 +94,9 @@ if (project.category){
 const galleryGrid = document.getElementById('galleryGrid');
 if (projectId === 'neosense'){
   galleryGrid.classList.add('gallery-grid-neosense');
+}
+if (projectId === 'beauty-pout'){
+  galleryGrid.classList.add('gallery-grid-beauty-pout');
 }
 const schoolOrganizationArtworks = [
   {
@@ -308,11 +318,31 @@ const jkopiArtworks = [
   }
 ];
 
+const beautyPoutArtworks = [
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/BP0.png', thumbnailSrc: './photos/gallery-thumbnails/BP0.webp', displaySrc: './photos/gallery-display/BP0.webp', alt: 'Beauty Pout promotional artwork', width: 668, height: 668 }
+    ]
+  },
+  {
+    layout: 'folder-square',
+    photos: [
+      { src: './photos/BP1.png', thumbnailSrc: './photos/gallery-thumbnails/BP1.webp', displaySrc: './photos/gallery-display/BP1.webp', alt: 'Beauty Pout social media carousel, slide 1', width: 675, height: 674 },
+      { src: './photos/BP2.png', thumbnailSrc: './photos/gallery-thumbnails/BP2.webp', displaySrc: './photos/gallery-display/BP2.webp', alt: 'Beauty Pout social media carousel, slide 2', width: 676, height: 675 },
+      { src: './photos/BP3.png', thumbnailSrc: './photos/gallery-thumbnails/BP3.webp', displaySrc: './photos/gallery-display/BP3.webp', alt: 'Beauty Pout social media carousel, slide 3', width: 675, height: 675 },
+      { src: './photos/BP4.png', thumbnailSrc: './photos/gallery-thumbnails/BP4.webp', displaySrc: './photos/gallery-display/BP4.webp', alt: 'Beauty Pout social media carousel, slide 4', width: 672, height: 671 }
+    ]
+  }
+];
+
 const artworkSets = {
   css: schoolOrganizationArtworks,
   'creative-compositing': creativeCompositingArtworks,
   neosense: neosenseArtworks,
-  jkopi: jkopiArtworks
+  jkopi: jkopiArtworks,
+  'beauty-pout': beautyPoutArtworks
 };
 const artworks = artworkSets[projectId];
 

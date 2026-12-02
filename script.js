@@ -64,7 +64,14 @@ function renderProjectGrid(containerId, projects){
           id: "jkopi"
         }
       },
-      { title: "Beauty Pout", desc: "Advertising graphics on launching their lip cosmetic products and creating special promos, tutorials, and photoshoots.", img: "./photos/BeautyPout.png" }
+      {
+        title: "Beauty Pout",
+        desc: "Advertising graphics on launching their lip cosmetic products and creating special promos, tutorials, and photoshoots.",
+        img: "./photos/BeautyPout.png",
+        detail: {
+          id: "beauty-pout"
+        }
+      }
     ]);
 
     // IMAGE SLOTS: 3 best logos
