@@ -299,6 +299,9 @@ nav a.active::after{
 .gallery-item:nth-child(5){
   margin-top: 18px;
 }
+.gallery-grid-neosense .gallery-item:nth-child(6){
+  margin-top: 18px;
+}
 .gallery-item{
   display: flex;
   min-height: 210px;
@@ -416,6 +419,16 @@ nav a.active::after{
 }
 .gallery-folder-portrait .folder-stage{
   aspect-ratio: .82;
+}
+.gallery-folder-square .folder-stage{
+  aspect-ratio: 1;
+}
+.gallery-folder-square .folder-photo{
+  left: 0;
+  width: 100%;
+}
+.gallery-folder-square .folder-photo-1{
+  transform: translateY(-50%);
 }
 .gallery-folder-portrait .folder-photo{
   width: 82%;

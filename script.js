@@ -17,17 +17,8 @@ function renderProjectGrid(containerId, projects){
           <p>${p.desc}</p>
         `;
         if (p.detail){
-            card.href = './gallery.html';
+            card.href = `./gallery.html?project=${encodeURIComponent(p.detail.id)}`;
             card.setAttribute('aria-label', `View ${p.title} project gallery`);
-            card.addEventListener('click', () => {
-              sessionStorage.setItem('galleryProject', JSON.stringify({
-                title: p.title,
-                desc: p.desc,
-                category: p.detail.category,
-                panelEyebrow: p.detail.eyebrow,
-                panelHeading: p.detail.heading
-              }));
-            });
           } else if (p.url){
             card.addEventListener('click', () => window.open(p.url, '_blank', 'noopener'));
         }
@@ -42,17 +33,29 @@ function renderProjectGrid(containerId, projects){
         desc: "School Organization multimedia works, creating publication materials, promotional content, merchandise, and visual assets. ",
         img: "./photos/CSSBooth25.png",
         detail: {
-          eyebrow: "SCHOOL ORGANIZATION WORKS",
-          heading: "School Publication Materials, Mockups, & Posters",
-          category: "Multimedia & Graphic Works"
+          id: "css"
         }
       },
-      { title: "Creative Compositing & Manipulation", desc: "Specializing in creative digital compositing, blending advanced photo manipulation techniques with stylized user-interface overlays to create high-impact, narrative-driven visual assets.", img: "./photos/MCC COLLAGE.png" },
+      {
+        title: "Creative Compositing & Manipulation",
+        desc: "Specializing in creative digital compositing, blending advanced photo manipulation techniques with stylized user-interface overlays to create high-impact, narrative-driven visual assets.",
+        img: "./photos/MCC COLLAGE.png",
+        detail: {
+          id: "creative-compositing"
+        }
+      },
     ]);
 
     // IMAGE SLOTS: GD Internship Works
     renderProjectGrid('projectGrid2', [
-      { title: "Neosense Integrated Solutions", desc: "Design graphics focusing on advertisements for social media that the company specializes in cutting-edge security systems and advanced timekeeping solutions.", img: "./photos/Scene%201.png" },
+      {
+        title: "Neosense Integrated Solutions",
+        desc: "Design graphics focusing on advertisements for social media that the company specializes in cutting-edge security systems and advanced timekeeping solutions.",
+        img: "./photos/Scene%201.png",
+        detail: {
+          id: "neosense"
+        }
+      },
       { title: "J.KOpi", desc: "Design for social media posts, carousels, and stories for a social media marketing agency, creating strong brand identity and advertising.", img: "./photos/JKopi%20Thumbnail.png" },
       { title: "Beauty Pout", desc: "Advertising graphics on launching their lip cosmetic products and creating special promos, tutorials, and photoshoots.", img: "./photos/BeautyPout.png" }
     ]);

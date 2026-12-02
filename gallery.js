@@ -1,26 +1,31 @@
-const fallbackProject = {
-  title: "Computer Students' Society (CSS)",
-  desc: "School Organization multimedia works, creating publication materials, promotional content, merchandise, and visual assets.",
-  category: "Multimedia & Graphic Works",
-  panelEyebrow: "SCHOOL ORGANIZATION WORKS",
-  panelHeading: "School Publication Materials, Mockups, & Posters"
+const galleryProjects = {
+  css: {
+    title: "Computer Students' Society (CSS)",
+    desc: "School Organization multimedia works, creating publication materials, promotional content, merchandise, and visual assets.",
+    category: "Multimedia & Graphic Works",
+    panelEyebrow: "SCHOOL ORGANIZATION WORKS",
+    panelHeading: "School Publication Materials, Mockups, & Posters"
+  },
+  'creative-compositing': {
+    title: "Creative Compositing & Manipulation",
+    projectLabel: "Computer Students' Society (CSS)",
+    desc: "Specializing in creative digital compositing, blending advanced photo manipulation techniques with stylized user-interface overlays to create high-impact, narrative-driven visual assets.",
+    category: "Multimedia & Graphic Works",
+    panelEyebrow: "CREATIVE COMPOSITING & MANIPULATION",
+    panelHeading: "Creative Compositing & Manipulation"
+  },
+  neosense: {
+    title: "Neosense Integrated Solutions",
+    desc: "Design graphics focusing on advertisements for social media that the company specializes in cutting-edge security systems and advanced timekeeping solutions.",
+    category: "Social Media Post, Carousels, & Stories",
+    panelEyebrow: "GD INTERNSHIP WORKS",
+    panelHeading: "Social Media Post, Carousels, & Stories"
+  }
 };
 
-function getGalleryProject(){
-  const rawProject = sessionStorage.getItem('galleryProject');
-  if (!rawProject) return fallbackProject;
-
-  try {
-    const project = JSON.parse(rawProject);
-    if (!project || typeof project !== 'object') return fallbackProject;
-    return { ...fallbackProject, ...project };
-  } catch (error) {
-    console.error('Could not read the selected project gallery.', error);
-    return fallbackProject;
-  }
-}
-
-const project = getGalleryProject();
+const selectedProjectId = new URLSearchParams(window.location.search).get('project');
+const projectId = Object.hasOwn(galleryProjects, selectedProjectId) ? selectedProjectId : 'css';
+const project = galleryProjects[projectId];
 const darkThemeToggle = document.getElementById('darkThemeToggle');
 const lightThemeToggle = document.getElementById('lightThemeToggle');
 
@@ -63,7 +68,7 @@ document.title = `${project.title} | Davina's Art`;
 document.getElementById('galleryEyebrow').textContent = project.panelEyebrow;
 document.getElementById('galleryHeading').textContent = project.panelHeading || project.title;
 document.getElementById('galleryDesc').textContent = project.desc || '';
-document.getElementById('galleryProjectTitle').textContent = project.title.toUpperCase();
+document.getElementById('galleryProjectTitle').textContent = (project.projectLabel || project.title).toUpperCase();
 
 const category = document.getElementById('galleryCategory');
 if (project.category){
@@ -73,7 +78,10 @@ if (project.category){
 }
 
 const galleryGrid = document.getElementById('galleryGrid');
-const artworks = [
+if (projectId === 'neosense'){
+  galleryGrid.classList.add('gallery-grid-neosense');
+}
+const schoolOrganizationArtworks = [
   {
     layout: 'folder',
     photos: [
@@ -144,6 +152,119 @@ const artworks = [
     ]
   }
 ];
+
+const creativeCompositingArtworks = [
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/MCC COLLAGE.png', thumbnailSrc: './photos/gallery-thumbnails/MCC-COLLAGE.webp', displaySrc: './photos/gallery-display/MCC-COLLAGE.webp', alt: 'MCC collage, a creative compositing and manipulation artwork', width: 1081, height: 1351 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Kenji.png', thumbnailSrc: './photos/gallery-thumbnails/Kenji.webp', displaySrc: './photos/gallery-display/Kenji.webp', alt: 'Kenji creative compositing and manipulation artwork', width: 1081, height: 1351 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Chloe.png', thumbnailSrc: './photos/gallery-thumbnails/Chloe.webp', displaySrc: './photos/gallery-display/Chloe.webp', alt: 'Chloe creative compositing and manipulation artwork', width: 1081, height: 1351 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Churchill.png', thumbnailSrc: './photos/gallery-thumbnails/Churchill.webp', displaySrc: './photos/gallery-display/Churchill.webp', alt: 'Churchill creative compositing and manipulation artwork', width: 1081, height: 1351 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Eyan.png', thumbnailSrc: './photos/gallery-thumbnails/Eyan.webp', displaySrc: './photos/gallery-display/Eyan.webp', alt: 'Eyan creative compositing and manipulation artwork', width: 3375, height: 4219 }
+    ]
+  }
+];
+
+const neosenseArtworks = [
+  {
+    layout: 'folder-square',
+    photos: [
+      { src: './photos/NP_Scene 1.png', thumbnailSrc: './photos/gallery-thumbnails/NP_Scene-1.webp', displaySrc: './photos/gallery-display/NP_Scene-1.webp', alt: 'Neosense Integrated Solutions social media carousel, slide 1', width: 376, height: 376 },
+      { src: './photos/NP_Scene 2.png', thumbnailSrc: './photos/gallery-thumbnails/NP_Scene-2.webp', displaySrc: './photos/gallery-display/NP_Scene-2.webp', alt: 'Neosense Integrated Solutions social media carousel, slide 2', width: 376, height: 376 },
+      { src: './photos/NP_Scene 3.png', thumbnailSrc: './photos/gallery-thumbnails/NP_Scene-3.webp', displaySrc: './photos/gallery-display/NP_Scene-3.webp', alt: 'Neosense Integrated Solutions social media carousel, slide 3', width: 376, height: 376 },
+      { src: './photos/NP_Scene 4.png', thumbnailSrc: './photos/gallery-thumbnails/NP_Scene-4.webp', displaySrc: './photos/gallery-display/NP_Scene-4.webp', alt: 'Neosense Integrated Solutions social media carousel, slide 4', width: 376, height: 376 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Neosense_Scene 1.1.png', thumbnailSrc: './photos/gallery-thumbnails/Neosense_Scene-1.1.webp', displaySrc: './photos/gallery-display/Neosense_Scene-1.1.webp', alt: 'Neosense Integrated Solutions, Scene 1.1 artwork', width: 429, height: 435 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/NS_Post1.png', thumbnailSrc: './photos/gallery-thumbnails/NS_Post1.webp', displaySrc: './photos/gallery-display/NS_Post1.webp', alt: 'Neosense Integrated Solutions social media post 1', width: 437, height: 437 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/NS_Post2.png', thumbnailSrc: './photos/gallery-thumbnails/NS_Post2.webp', displaySrc: './photos/gallery-display/NS_Post2.webp', alt: 'Neosense Integrated Solutions social media post 2', width: 435, height: 435 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/NS_Post3.png', thumbnailSrc: './photos/gallery-thumbnails/NS_Post3.webp', displaySrc: './photos/gallery-display/NS_Post3.webp', alt: 'Neosense Integrated Solutions social media post 3', width: 435, height: 435 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/NS_Post4.png', thumbnailSrc: './photos/gallery-thumbnails/NS_Post4.webp', displaySrc: './photos/gallery-display/NS_Post4.webp', alt: 'Neosense Integrated Solutions social media post 4', width: 435, height: 435 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Holiday1.png', thumbnailSrc: './photos/gallery-thumbnails/Holiday1.webp', displaySrc: './photos/gallery-display/Holiday1.webp', alt: 'Neosense Integrated Solutions holiday social media post 1', width: 570, height: 570 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Holiday2.png', thumbnailSrc: './photos/gallery-thumbnails/Holiday2.webp', displaySrc: './photos/gallery-display/Holiday2.webp', alt: 'Neosense Integrated Solutions holiday social media post 2', width: 570, height: 570 }
+    ]
+  },
+  {
+    layout: 'single',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Holiday3.png', thumbnailSrc: './photos/gallery-thumbnails/Holiday3.webp', displaySrc: './photos/gallery-display/Holiday3.webp', alt: 'Neosense Integrated Solutions holiday social media post 3', width: 570, height: 570 }
+    ]
+  }
+];
+
+const artworkSets = {
+  css: schoolOrganizationArtworks,
+  'creative-compositing': creativeCompositingArtworks,
+  neosense: neosenseArtworks
+};
+const artworks = artworkSets[projectId];
 
 let activePhotos = artworks[0].photos;
 
