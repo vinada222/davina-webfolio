@@ -106,6 +106,42 @@
     pointer-events: auto;
   }
 
+  .menu-toggle{
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 12px 30px -10px rgba(0,0,0,0.5);
+    cursor: pointer;
+  }
+  .menu-toggle span{
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin: 3px auto;
+    border-radius: 2px;
+    background: var(--text-hi);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child{
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child{
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  .menu-toggle:focus-visible,
+  .toggle-btn:focus-visible{
+    outline: 2px solid var(--strawberry-bright);
+    outline-offset: 3px;
+  }
 
   .certifications-section{
     --cert-orbit-stage-height: 268px;
@@ -563,8 +599,10 @@ body.light-mode .certifications-placeholder{
     width: 30px; height: 30px;
     border-radius: 50%;
     display:flex; align-items:center; justify-content:center;
+    padding: 0;
     background: transparent;
     border: 1px solid transparent;
+    cursor: pointer;
     transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
   }
   .toggle-btn.active{
@@ -581,7 +619,8 @@ body.light-mode .certifications-placeholder{
 
   /* Light mode: keep the frosted nav/toggle legible against a white page */
   body.light-mode nav,
-  body.light-mode .nav-toggles{
+  body.light-mode .nav-toggles,
+  body.light-mode .menu-toggle{
     background: rgba(10,5,16,0.045);
     border-color: rgba(10,5,16,0.1);
     box-shadow:
@@ -738,13 +777,16 @@ body.light-mode .certifications-placeholder{
     .social-row{ justify-content:center; }
     .lanyard-root{ display:none; }
 
-    .site-header{ padding: 14px 16px; }
+    .site-header{
+      top: max(14px, env(safe-area-inset-top));
+      padding: 0 16px;
+    }
     .header-row{
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-wrap: nowrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     nav{
       max-width: 100%;
@@ -761,17 +803,49 @@ body.light-mode .certifications-placeholder{
       padding: 6px 10px;
       white-space: nowrap;
     }
-    .nav-toggles{
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      z-index: 110;
+    body.mobile-menu-enabled .menu-toggle{
+      display: block;
+      flex: 0 0 44px;
+    }
+    body.mobile-menu-enabled nav{
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 4px;
+      width: auto;
+      max-width: none;
       margin: 0;
+      padding: 10px;
+      overflow: visible;
+      border-radius: 20px;
+    }
+    body.mobile-menu-enabled nav.is-open{
+      display: flex;
+    }
+    body.mobile-menu-enabled nav a{
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 10px 14px;
+      white-space: normal;
+    }
+    .nav-toggles{
+      position: static;
+      flex: 0 0 auto;
+      grid-column: auto;
+      justify-self: auto;
+      margin: 0;
+      padding: 4px;
+      gap: 2px;
     }
     .toggle-btn{
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
     }
   }
 

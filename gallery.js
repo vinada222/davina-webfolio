@@ -42,6 +42,44 @@ const projectId = Object.hasOwn(galleryProjects, selectedProjectId) ? selectedPr
 const project = galleryProjects[projectId];
 const darkThemeToggle = document.getElementById('darkThemeToggle');
 const lightThemeToggle = document.getElementById('lightThemeToggle');
+const menuButton = document.querySelector('.menu-toggle');
+const galleryNavigation = document.getElementById('galleryNavigation');
+const siteHeader = menuButton?.closest('.site-header');
+
+if (menuButton && galleryNavigation && siteHeader){
+  document.body.classList.add('mobile-menu-enabled');
+
+  const setMenuOpen = isOpen => {
+    galleryNavigation.classList.toggle('is-open', isOpen);
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  };
+
+  menuButton.addEventListener('click', () => {
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+  galleryNavigation.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')){
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener('click', event => {
+    if (menuButton.getAttribute('aria-expanded') === 'true' && !siteHeader.contains(event.target)){
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true'){
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 700){
+      setMenuOpen(false);
+    }
+  });
+}
 
 document.querySelectorAll('a[href^="index.html"]').forEach(link => {
   link.addEventListener('click', () => {

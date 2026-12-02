@@ -135,6 +135,41 @@ function renderProjectGrid(containerId, projects){
    
     const navLinks = document.querySelectorAll('nav a[data-target]');
     const sectionLinks = document.querySelectorAll('a[data-target]');
+    const menuButton = document.querySelector('.menu-toggle');
+    const primaryNavigation = document.getElementById('primaryNavigation');
+    const siteHeader = menuButton?.closest('.site-header');
+    if (menuButton && primaryNavigation && siteHeader){
+      document.body.classList.add('mobile-menu-enabled');
+
+      const setMenuOpen = isOpen => {
+        primaryNavigation.classList.toggle('is-open', isOpen);
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      };
+
+      menuButton.addEventListener('click', () => {
+        setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+      });
+      primaryNavigation.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a')){
+          setMenuOpen(false);
+        }
+      });
+      document.addEventListener('click', event => {
+        if (menuButton.getAttribute('aria-expanded') === 'true' && !siteHeader.contains(event.target)){
+          setMenuOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true'){
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 700) setMenuOpen(false);
+      });
+    }
     const navSections = ['home', 'projects', 'certifications', 'skills', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -349,6 +384,8 @@ function renderProjectGrid(containerId, projects){
       document.body.classList.toggle('light-mode', mode === 'light');
       if (darkToggle) darkToggle.classList.toggle('active', mode === 'dark');
       if (lightToggle) lightToggle.classList.toggle('active', mode === 'light');
+      if (darkToggle) darkToggle.setAttribute('aria-pressed', String(mode === 'dark'));
+      if (lightToggle) lightToggle.setAttribute('aria-pressed', String(mode === 'light'));
       try { localStorage.setItem('portfolio-theme', mode); } catch (e) {}
     }
 

@@ -46,7 +46,12 @@
 
   <header class="site-header">
     <div class="header-row">
-      <nav>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="primaryNavigation" aria-label="Main navigation">
         <a href="#home" class="active" data-target="home">Home</a>
         <a href="#projects" data-target="projects">Projects</a>
         <a href="#skills" data-target="skills">Skills</a>
@@ -55,13 +60,13 @@
 
       </nav>
       <div class="nav-toggles">
-        <div class="toggle-btn active">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="toggle-btn active" type="button" aria-label="Dark mode" aria-pressed="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-        </div>
-        <div class="toggle-btn">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        </button>
+        <button class="toggle-btn" type="button" aria-label="Light mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5"/>
             <line x1="12" y1="2.5" x2="12" y2="5"/>
             <line x1="12" y1="19" x2="12" y2="21.5"/>
@@ -72,7 +77,7 @@
             <line x1="4.2" y1="19.8" x2="6" y2="18"/>
             <line x1="18" y1="6" x2="19.8" y2="4.2"/>
           </svg>
-        </div>
+        </button>
       </div>
     </div>
   </header>
