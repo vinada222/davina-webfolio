@@ -214,15 +214,7 @@ nav a.active::after{
   padding: 130px 40px 80px;
 }
 .gallery-wrap::before{
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  content: "";
-  opacity: .26;
+  content: none;
 }
 .gallery-inner{
   position: relative;

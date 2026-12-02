@@ -20,7 +20,7 @@
   const maxParticles = 1900;
   const spawnInterval = prefersReducedMotion ? 42 : 24; // Lower this value to spawn particles more often.
   const sparkleRatio = prefersReducedMotion ? 0.14 : 0.35; // Raise this value to create more four-point stars.
-  const particleLifetime = 15000;
+  const particleLifetime = 5000;
   let viewportWidth = window.innerWidth;
   let viewportHeight = window.innerHeight;
   let pixelRatio = 1;

@@ -6,11 +6,13 @@
   <meta name="theme-color" content="#0F0D0C">
   <title>CSS Project Gallery | Davina's Art</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./photos/palette.png">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?v=gallery-flicker-2">
+  <link rel="stylesheet" href="flickering-grid.css?v=gallery-flicker-3">
   <link rel="stylesheet" href="cursor-particles.css">
 </head>
 <body>
   <canvas class="cursor-particle-canvas" id="cursorParticleCanvas" aria-hidden="true"></canvas>
+  <canvas class="flickering-grid-canvas gallery-flickering-grid" data-flickering-grid data-fade-bottom="0" aria-hidden="true"></canvas>
   <header class="site-header">
     <nav aria-label="Main navigation">
       <a href="index.html#home">Home</a>
@@ -82,6 +84,7 @@
     </div>
   </dialog>
 
+  <script src="flickering-grid.js"></script>
   <script src="gallery.js"></script>
   <script src="cursor-particles.js"></script>
 </body>
