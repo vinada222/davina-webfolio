@@ -17,10 +17,10 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motionScale = prefersReducedMotion ? 0.45 : 1;
   const particles = [];
-  const maxParticles = 180;
+  const maxParticles = 1900;
   const spawnInterval = prefersReducedMotion ? 42 : 24; // Lower this value to spawn particles more often.
   const sparkleRatio = prefersReducedMotion ? 0.14 : 0.35; // Raise this value to create more four-point stars.
-  const particleLifetime = prefersReducedMotion ? 700 : 850; // Increase this value to lengthen the trail.
+  const particleLifetime = 15000;
   let viewportWidth = window.innerWidth;
   let viewportHeight = window.innerHeight;
   let pixelRatio = 1;
@@ -55,7 +55,7 @@
       rotation: Math.random() * Math.PI * 2,
       rotationSpeed: (Math.random() - 0.5) * 0.003 * motionScale,
       twinklePhase: Math.random() * Math.PI * 2,
-      lifetime: particleLifetime * (0.75 + Math.random() * 0.5),
+      lifetime: particleLifetime,
       bornAt
     });
 
