@@ -24,6 +24,16 @@ const project = getGalleryProject();
 const darkThemeToggle = document.getElementById('darkThemeToggle');
 const lightThemeToggle = document.getElementById('lightThemeToggle');
 
+document.querySelectorAll('a[href^="index.html"]').forEach(link => {
+  link.addEventListener('click', () => {
+    try {
+      sessionStorage.setItem('skip-main-loader', 'true');
+    } catch (error) {
+      console.error('Could not preserve the page-loader state when leaving the gallery.', error);
+    }
+  });
+});
+
 function applyTheme(mode){
   const isLight = mode === 'light';
   document.body.classList.toggle('light-mode', isLight);

@@ -63,6 +63,58 @@ function renderProjectGrid(containerId, projects){
       { title: "Computer Students' Society", desc: "Redesigned logo and brand identity (2025).", img: "./photos/CSSLOGOORG.jpg" }
     ]);
 
+    const projectFilterButtons = document.querySelectorAll('.project-filters [data-project-filter]');
+    const projectCategories = document.querySelectorAll('[data-project-category]');
+
+    projectFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.projectFilter;
+
+        projectFilterButtons.forEach(filterButton => {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle('is-active', isActive);
+          filterButton.setAttribute('aria-pressed', String(isActive));
+        });
+
+        projectCategories.forEach(category => {
+          category.hidden = filter !== 'all' && category.dataset.projectCategory !== filter;
+        });
+      });
+    });
+
+    const websiteProjectFilterButtons = document.querySelectorAll('.website-project-filters [data-website-project-filter]');
+    const websiteProjects = document.querySelectorAll('[data-website-project-categories]');
+    const websiteProjectPanels = document.querySelectorAll('[data-website-project-panel]');
+    const websiteProjectEmptyStates = document.querySelectorAll('[data-website-project-empty]');
+
+    websiteProjectFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.websiteProjectFilter;
+
+        websiteProjectFilterButtons.forEach(filterButton => {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle('is-active', isActive);
+          filterButton.setAttribute('aria-pressed', String(isActive));
+        });
+
+        let hasVisibleProjects = false;
+        websiteProjects.forEach(project => {
+          const categories = project.dataset.websiteProjectCategories.split(/\s+/);
+          project.hidden = filter !== 'all' && !categories.includes(filter);
+          if (!project.hidden) hasVisibleProjects = true;
+        });
+
+        websiteProjectPanels.forEach(panel => {
+          panel.hidden = !panel.querySelector('[data-website-project-categories]:not([hidden])');
+        });
+
+        websiteProjectEmptyStates.forEach(emptyState => {
+          emptyState.hidden = filter === 'all'
+            || hasVisibleProjects
+            || emptyState.dataset.websiteProjectEmpty !== filter;
+        });
+      });
+    });
    
     const navLinks = document.querySelectorAll('nav a[data-target]');
     const sectionLinks = document.querySelectorAll('a[data-target]');
@@ -170,8 +222,10 @@ function renderProjectGrid(containerId, projects){
       if (!loaderEl) return;
 
       const navigation = performance.getEntriesByType('navigation')[0];
-      if (navigation && navigation.type === 'back_forward'){
+      if ((navigation && navigation.type === 'back_forward')
+        || document.documentElement.classList.contains('skip-main-loader')){
         loaderEl.remove();
+        document.documentElement.classList.remove('skip-main-loader');
         return;
       }
 
@@ -213,7 +267,7 @@ function renderProjectGrid(containerId, projects){
         if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(displayedProgress));
       }
 
-      function hideLoader(){
+      function startLoader(){
         if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
         setProgress(0);
         const startProgress = 0;
@@ -231,7 +285,7 @@ function renderProjectGrid(containerId, projects){
         function completeProgress(now){
           const progress = completionDuration === 0
             ? 1
-            : Math.min((now - completionStartedAt) / completionDuration, 1);
+            : Math.max(0, Math.min((now - completionStartedAt) / completionDuration, 1));
           setProgress(startProgress + (100 - startProgress) * progress);
 
           if (progress < 1){
@@ -253,11 +307,20 @@ function renderProjectGrid(containerId, projects){
       }
 
       if (document.readyState === 'complete') {
-        hideLoader();
+        startLoader();
       } else {
-        window.addEventListener('load', hideLoader);
+        window.addEventListener('load', startLoader);
       }
     })();
+
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      try {
+        sessionStorage.removeItem('skip-main-loader');
+      } catch (error) {
+        console.error('Could not clear the page-loader navigation state.', error);
+      }
+    });
 
     // Dark / light mode toggle
     // First .toggle-btn = moon icon (dark mode), second = sun icon (light mode)
