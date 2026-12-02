@@ -756,6 +756,10 @@ body.light-mode .certifications-placeholder{
     height: 100vh;
     pointer-events: none;
   }
+  .lanyard-root--compact{
+    height: min(460px, 100vh);
+    overflow: hidden;
+  }
   .lanyard-root .lanyard{
     opacity: 0;
     transition: opacity 1s cubic-bezier(.22,.9,.32,1);
