@@ -20,6 +20,13 @@ const galleryProjects = {
     category: "Social Media Post, Carousels, & Stories",
     panelEyebrow: "GD INTERNSHIP WORKS",
     panelHeading: "Social Media Post, Carousels, & Stories"
+  },
+  jkopi: {
+    title: "J.KOpi",
+    desc: "Design for social media posts, carousels, and stories for a social media marketing agency, creating strong brand identity and advertising.",
+    category: "Social Media Post, Carousels, & Stories",
+    panelEyebrow: "GD INTERNSHIP WORKS",
+    panelHeading: "Social Media Post, Carousels, & Stories"
   }
 };
 
@@ -259,10 +266,32 @@ const neosenseArtworks = [
   }
 ];
 
+const jkopiArtworks = [
+  {
+    layout: 'folder-portrait',
+    photos: [
+      { src: './photos/Artboard 1.png', thumbnailSrc: './photos/gallery-thumbnails/Artboard-1.webp', displaySrc: './photos/gallery-display/Artboard-1.webp', alt: 'J.KOPI social media carousel, slide 1', width: 1080, height: 1350 },
+      { src: './photos/Artboard 2.png', thumbnailSrc: './photos/gallery-thumbnails/Artboard-2.webp', displaySrc: './photos/gallery-display/Artboard-2.webp', alt: 'J.KOPI social media carousel, slide 2', width: 1080, height: 1350 },
+      { src: './photos/Artboard 3.png', thumbnailSrc: './photos/gallery-thumbnails/Artboard-3.webp', displaySrc: './photos/gallery-display/Artboard-3.webp', alt: 'J.KOPI social media carousel, slide 3', width: 1080, height: 1350 },
+      { src: './photos/Artboard 4.png', thumbnailSrc: './photos/gallery-thumbnails/Artboard-4.webp', displaySrc: './photos/gallery-display/Artboard-4.webp', alt: 'J.KOPI social media carousel, slide 4', width: 1080, height: 1350 }
+    ]
+  },
+  {
+    layout: 'folder-portrait',
+    photos: [
+      { src: './photos/JKOPI Panel1.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel1.webp', displaySrc: './photos/gallery-display/JKOPI-Panel1.webp', alt: 'J.KOPI panel carousel, slide 1', width: 407, height: 509 },
+      { src: './photos/JKOPI Panel2.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel2.webp', displaySrc: './photos/gallery-display/JKOPI-Panel2.webp', alt: 'J.KOPI panel carousel, slide 2', width: 407, height: 509 },
+      { src: './photos/JKOPI Panel3.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel3.webp', displaySrc: './photos/gallery-display/JKOPI-Panel3.webp', alt: 'J.KOPI panel carousel, slide 3', width: 407, height: 509 },
+      { src: './photos/JKOPI Panel4.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel4.webp', displaySrc: './photos/gallery-display/JKOPI-Panel4.webp', alt: 'J.KOPI panel carousel, slide 4', width: 407, height: 509 }
+    ]
+  }
+];
+
 const artworkSets = {
   css: schoolOrganizationArtworks,
   'creative-compositing': creativeCompositingArtworks,
-  neosense: neosenseArtworks
+  neosense: neosenseArtworks,
+  jkopi: jkopiArtworks
 };
 const artworks = artworkSets[projectId];
 
@@ -354,6 +383,7 @@ artworks.forEach((artwork, artworkIndex) => {
 
 const photoLightbox = document.getElementById('photoLightbox');
 const lightboxImage = document.getElementById('lightboxImage');
+const lightboxIncomingImage = document.getElementById('lightboxIncomingImage');
 const lightboxCounter = document.getElementById('lightboxCounter');
 const lightboxViewer = document.getElementById('lightboxViewer');
 const previousPhotoButton = document.getElementById('previousPhoto');
@@ -365,18 +395,60 @@ let panY = 0;
 let pointerStart = null;
 let draggedImage = false;
 let lastPhotoTrigger = null;
+let photoTransitioning = false;
 
 function updateZoom(){
   lightboxImage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
   lightboxImage.style.cursor = zoomLevel > 1 ? 'zoom-out' : 'zoom-in';
 }
 
-function showPhoto(index){
-  currentPhoto = (index + activePhotos.length) % activePhotos.length;
-  const photo = activePhotos[currentPhoto];
+function showPhoto(index, direction = 0){
+  if (photoTransitioning) return;
+  const nextPhotoIndex = (index + activePhotos.length) % activePhotos.length;
+  const photo = activePhotos[nextPhotoIndex];
   const hasMultiplePhotos = activePhotos.length > 1;
   previousPhotoButton.hidden = !hasMultiplePhotos;
   nextPhotoButton.hidden = !hasMultiplePhotos;
+  const shouldSlide = direction !== 0
+    && hasMultiplePhotos
+    && photoLightbox.open
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (shouldSlide){
+    currentPhoto = nextPhotoIndex;
+    delete lightboxIncomingImage.dataset.fallbackAttempted;
+    lightboxIncomingImage.src = photo.displaySrc || photo.src;
+    lightboxIncomingImage.alt = '';
+    lightboxIncomingImage.hidden = false;
+    lightboxCounter.textContent = `Photo ${currentPhoto + 1} of ${activePhotos.length}`;
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    updateZoom();
+
+    photoTransitioning = true;
+    lightboxViewer.classList.add('is-sliding');
+    lightboxImage.classList.add(direction > 0 ? 'slide-out-to-left' : 'slide-out-to-right');
+    lightboxIncomingImage.classList.add(direction > 0 ? 'slide-in-from-right' : 'slide-in-from-left');
+    lightboxIncomingImage.addEventListener('animationend', () => {
+      const previousSrc = lightboxImage.src;
+      lightboxImage.src = lightboxIncomingImage.src;
+      lightboxImage.alt = photo.alt;
+      lightboxIncomingImage.src = previousSrc;
+      lightboxIncomingImage.hidden = true;
+      lightboxImage.classList.remove('slide-out-to-left', 'slide-out-to-right');
+      lightboxIncomingImage.classList.remove('slide-in-from-left', 'slide-in-from-right');
+      lightboxViewer.classList.remove('is-sliding');
+      photoTransitioning = false;
+      updateZoom();
+    }, { once: true });
+    return;
+  }
+
+  currentPhoto = nextPhotoIndex;
+  lightboxIncomingImage.hidden = true;
+  lightboxImage.classList.remove('slide-out-to-left', 'slide-out-to-right');
+  lightboxIncomingImage.classList.remove('slide-in-from-left', 'slide-in-from-right');
+  lightboxViewer.classList.remove('is-sliding');
   delete lightboxImage.dataset.fallbackAttempted;
   lightboxImage.src = photo.displaySrc || photo.src;
   lightboxImage.alt = photo.alt;
@@ -398,6 +470,17 @@ lightboxImage.addEventListener('error', () => {
   console.error('Gallery artwork could not be loaded.', lightboxImage.currentSrc || lightboxImage.src);
 });
 
+lightboxIncomingImage.addEventListener('error', () => {
+  const photo = activePhotos[currentPhoto];
+  if (photo.displaySrc && lightboxIncomingImage.dataset.fallbackAttempted !== 'true'){
+    lightboxIncomingImage.dataset.fallbackAttempted = 'true';
+    console.warn('Optimized carousel image failed to load; using the original image.', photo.displaySrc);
+    lightboxIncomingImage.src = photo.src;
+    return;
+  }
+  console.error('Carousel artwork could not be loaded.', lightboxIncomingImage.currentSrc || lightboxIncomingImage.src);
+});
+
 function changeZoom(amount){
   zoomLevel = Math.min(4, Math.max(1, zoomLevel + amount));
   if (zoomLevel === 1){
@@ -407,8 +490,8 @@ function changeZoom(amount){
   updateZoom();
 }
 
-previousPhotoButton.addEventListener('click', () => showPhoto(currentPhoto - 1));
-nextPhotoButton.addEventListener('click', () => showPhoto(currentPhoto + 1));
+previousPhotoButton.addEventListener('click', () => showPhoto(currentPhoto - 1, -1));
+nextPhotoButton.addEventListener('click', () => showPhoto(currentPhoto + 1, 1));
 document.getElementById('closeLightbox').addEventListener('click', () => photoLightbox.close());
 
 photoLightbox.addEventListener('close', () => {
@@ -420,10 +503,10 @@ photoLightbox.addEventListener('click', event => {
 photoLightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft'){
     event.preventDefault();
-    showPhoto(currentPhoto - 1);
+    showPhoto(currentPhoto - 1, -1);
   } else if (event.key === 'ArrowRight'){
     event.preventDefault();
-    showPhoto(currentPhoto + 1);
+    showPhoto(currentPhoto + 1, 1);
   }
 });
 
@@ -473,7 +556,8 @@ lightboxViewer.addEventListener('pointerup', event => {
   if (!pointerStart) return;
   const deltaX = event.clientX - pointerStart.x;
   if (zoomLevel === 1 && Math.abs(deltaX) > 55){
-    showPhoto(currentPhoto + (deltaX < 0 ? 1 : -1));
+    const direction = deltaX < 0 ? 1 : -1;
+    showPhoto(currentPhoto + direction, direction);
   }
   pointerStart = null;
   if (zoomLevel > 1) updateZoom();

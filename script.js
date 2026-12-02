@@ -56,7 +56,14 @@ function renderProjectGrid(containerId, projects){
           id: "neosense"
         }
       },
-      { title: "J.KOpi", desc: "Design for social media posts, carousels, and stories for a social media marketing agency, creating strong brand identity and advertising.", img: "./photos/JKopi%20Thumbnail.png" },
+      {
+        title: "J.KOpi",
+        desc: "Design for social media posts, carousels, and stories for a social media marketing agency, creating strong brand identity and advertising.",
+        img: "./photos/JKopi%20Thumbnail.png",
+        detail: {
+          id: "jkopi"
+        }
+      },
       { title: "Beauty Pout", desc: "Advertising graphics on launching their lip cosmetic products and creating special promos, tutorials, and photoshoots.", img: "./photos/BeautyPout.png" }
     ]);
 
