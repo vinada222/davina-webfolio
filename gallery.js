@@ -284,6 +284,27 @@ const jkopiArtworks = [
       { src: './photos/JKOPI Panel3.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel3.webp', displaySrc: './photos/gallery-display/JKOPI-Panel3.webp', alt: 'J.KOPI panel carousel, slide 3', width: 407, height: 509 },
       { src: './photos/JKOPI Panel4.png', thumbnailSrc: './photos/gallery-thumbnails/JKOPI-Panel4.webp', displaySrc: './photos/gallery-display/JKOPI-Panel4.webp', alt: 'J.KOPI panel carousel, slide 4', width: 407, height: 509 }
     ]
+  },
+  {
+    layout: 'folder-story',
+    photos: [
+      { src: './photos/Story1.png', thumbnailSrc: './photos/gallery-thumbnails/Story1.webp', displaySrc: './photos/gallery-display/Story1.webp', alt: 'J.KOPI story carousel, slide 1', width: 1078, height: 1916 },
+      { src: './photos/Story2.png', thumbnailSrc: './photos/gallery-thumbnails/Story2.webp', displaySrc: './photos/gallery-display/Story2.webp', alt: 'J.KOPI story carousel, slide 2', width: 1078, height: 1916 }
+    ]
+  },
+  {
+    layout: 'single-story',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Story3.png', thumbnailSrc: './photos/gallery-thumbnails/Story3.webp', displaySrc: './photos/gallery-display/Story3.webp', alt: 'J.KOPI story post 3', width: 1078, height: 1916 }
+    ]
+  },
+  {
+    layout: 'single-story',
+    preserveAspectRatio: true,
+    photos: [
+      { src: './photos/Story4.png', thumbnailSrc: './photos/gallery-thumbnails/Story4.webp', displaySrc: './photos/gallery-display/Story4.webp', alt: 'J.KOPI story post 4', width: 1078, height: 1916 }
+    ]
   }
 ];
 

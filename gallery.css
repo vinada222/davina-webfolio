@@ -359,6 +359,23 @@ nav a.active::after{
 .gallery-single-natural .gallery-single-photo img{
   object-fit: contain;
 }
+.gallery-single-story{
+  position: relative;
+  aspect-ratio: .82;
+}
+.gallery-single-story .gallery-single-photo{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: 82%;
+  margin: 0;
+  transform: translate(-50%,-50%);
+}
+.gallery-single-story .gallery-single-photo:hover{
+  transform: translate(-50%,calc(-50% - 12px)) scale(1.035);
+}
 .gallery-single-wide{
   grid-column: 2 / span 2;
   grid-row: 2;
@@ -419,6 +436,23 @@ nav a.active::after{
 }
 .gallery-folder-portrait .folder-stage{
   aspect-ratio: .82;
+}
+.gallery-folder-story .folder-stage{
+  aspect-ratio: .82;
+}
+.gallery-folder-story .folder-photo{
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: 82%;
+  transform: translate(-50%,-50%) rotate(-7deg);
+}
+.gallery-folder-story .folder-photo-1{
+  transform: translate(-50%,-50%) rotate(5deg);
+}
+.gallery-folder-story .folder-photo:hover{
+  transform: translate(-50%,calc(-50% - 12px)) rotate(0deg) scale(1.035);
 }
 .gallery-folder-square .folder-stage{
   aspect-ratio: 1;
