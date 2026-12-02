@@ -175,53 +175,81 @@ function renderProjectGrid(containerId, projects){
         return;
       }
 
-      const progressDuration = 5000;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const minDisplayTime = progressDuration;
-      const shownAt = Date.now();
-      const progressFillEl = loaderEl.querySelector('.loader-progress-fill');
       const progressLabelEl = document.getElementById('loaderPercent');
       const statusEl = document.getElementById('loaderStatus');
       const progressBarEl = document.getElementById('loaderProgress');
+      const progressFillEl = loaderEl.querySelector('.loader-progress-fill');
+      const lastTitleLetterEl = loaderEl.querySelector('.loader-letter:last-child');
       let progressFrame = null;
+      let progressComplete = false;
+      let titleAnimationComplete = !lastTitleLetterEl
+        || window.getComputedStyle(lastTitleLetterEl).opacity === '1';
 
-      function setProgress(value){
-        const progress = Math.round(value);
-        if (progressFillEl) progressFillEl.style.width = `${progress}%`;
-        if (progressLabelEl) progressLabelEl.textContent = `${progress}%`;
-        if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(progress));
+      function cssTimeToMilliseconds(value){
+        const time = parseFloat(value) || 0;
+        return value.trim().endsWith('ms') ? time : time * 1000;
       }
 
-      if (prefersReducedMotion){
-        setProgress(90);
-      } else {
-        const progressStartedAt = performance.now();
-        function animateProgress(now){
-          const progress = Math.min((now - progressStartedAt) / progressDuration, 1);
-          setProgress(progress * 100);
-          if (progress < 1){
-            progressFrame = window.requestAnimationFrame(animateProgress);
-          }
-        }
-        progressFrame = window.requestAnimationFrame(animateProgress);
-      }
-
-      function hideLoader(){
-        const remaining = Math.max(0, minDisplayTime - (Date.now() - shownAt));
-        if (remaining > 0){
-          window.setTimeout(hideLoader, remaining);
-          return;
-        }
-
-        if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
-        setProgress(100);
-        if (statusEl) statusEl.textContent = 'READY';
-        loaderEl.classList.add('is-loaded');
+      function hideLoaderWhenReady(){
+        if (!progressComplete || !titleAnimationComplete) return;
 
         window.setTimeout(() => {
           loaderEl.classList.add('is-hidden');
           window.setTimeout(() => loaderEl.remove(), 550);
         }, 350);
+      }
+
+      if (lastTitleLetterEl && !titleAnimationComplete){
+        lastTitleLetterEl.addEventListener('animationend', event => {
+          if (event.animationName !== 'loader-title-rise') return;
+          titleAnimationComplete = true;
+          hideLoaderWhenReady();
+        }, { once: true });
+      }
+
+      function setProgress(value){
+        const displayedProgress = Math.round(value);
+        if (progressLabelEl) progressLabelEl.textContent = `${displayedProgress}%`;
+        if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(displayedProgress));
+      }
+
+      function hideLoader(){
+        if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
+        setProgress(0);
+        const startProgress = 0;
+        const lastLetterAnimation = lastTitleLetterEl
+          ? window.getComputedStyle(lastTitleLetterEl)
+          : null;
+        const completionDuration = lastLetterAnimation
+          ? cssTimeToMilliseconds(lastLetterAnimation.animationDelay)
+            + cssTimeToMilliseconds(lastLetterAnimation.animationDuration)
+          : 3000;
+        if (progressFillEl) progressFillEl.style.transitionDuration = `${completionDuration}ms`;
+        loaderEl.classList.add('is-progressing');
+        const completionStartedAt = performance.now();
+
+        function completeProgress(now){
+          const progress = completionDuration === 0
+            ? 1
+            : Math.min((now - completionStartedAt) / completionDuration, 1);
+          setProgress(startProgress + (100 - startProgress) * progress);
+
+          if (progress < 1){
+            progressFrame = window.requestAnimationFrame(completeProgress);
+            return;
+          }
+
+          if (statusEl) statusEl.textContent = 'READY';
+          loaderEl.classList.add('is-loaded');
+          progressComplete = true;
+          hideLoaderWhenReady();
+        }
+
+        if (completionDuration === 0){
+          completeProgress(completionStartedAt);
+        } else {
+          progressFrame = window.requestAnimationFrame(completeProgress);
+        }
       }
 
       if (document.readyState === 'complete') {
