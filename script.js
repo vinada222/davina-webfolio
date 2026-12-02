@@ -490,3 +490,21 @@ if (backToTopBtn){
     });
   });
 }
+
+const certificationPreviewTrigger = document.getElementById('certificationPreviewTrigger');
+const certificationPreview = document.getElementById('certificationPreview');
+const closeCertificationPreview = document.getElementById('closeCertificationPreview');
+
+if (certificationPreviewTrigger && certificationPreview && closeCertificationPreview){
+  certificationPreviewTrigger.addEventListener('click', () => certificationPreview.showModal());
+  closeCertificationPreview.addEventListener('click', () => certificationPreview.close());
+  certificationPreview.addEventListener('click', event => {
+    if (event.target === certificationPreview) certificationPreview.close();
+  });
+  certificationPreview.addEventListener('keydown', event => {
+    if (event.key === 'Escape'){
+      event.preventDefault();
+      certificationPreview.close();
+    }
+  });
+}

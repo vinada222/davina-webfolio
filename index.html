@@ -277,9 +277,33 @@
     <span class="eyebrow reveal">CERTIFICATIONS</span>
     <h2 class="projects-title reveal">Certifications</h2>
 
-    <div class="certifications-placeholder reveal">
-      <p>Certifications Coming Soon</p>
-    </div>
+    <article class="certification-card reveal">
+      <div class="certification-image-wrap">
+        <img class="certification-image" src="./photos/DevFest-Cebu-2026.jpg" alt="DevFest Cebu 2026 participation certificate">
+        <span class="certification-award-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="5.5"/>
+            <path d="m8.6 12.4-1 9 4.4-2.5 4.4 2.5-1-9"/>
+          </svg>
+        </span>
+      </div>
+      <div class="certification-card-copy">
+        <h3>DevFest Cebu 2026 Participation</h3>
+        <p>Issued December 2026</p>
+      </div>
+      <button class="certification-card-trigger" id="certificationPreviewTrigger" type="button" aria-label="Preview DevFest Cebu 2026 participation certificate"></button>
+    </article>
+
+    <dialog class="certification-preview" id="certificationPreview" aria-label="DevFest Cebu 2026 certificate preview">
+      <div class="certification-preview-panel">
+        <div class="certification-preview-toolbar">
+          <button type="button" id="closeCertificationPreview" aria-label="Close certificate preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <img class="certification-preview-image" src="./photos/DevFest-Cebu-2026.jpg" alt="DevFest Cebu 2026 participation certificate">
+      </div>
+    </dialog>
 
     <div class="cert-orbit-stage reveal" role="img" aria-label="Antigravity, Photoshop, Figma, Java, and React icons orbiting along semicircles">
       <div class="cert-orbit-ring cert-orbit-ring--outer" aria-hidden="true"></div>
