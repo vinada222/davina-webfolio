@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0F0D0C">
   <title>CSS Project Gallery | Davina's Art</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./photos/palette.png">
-  <link rel="stylesheet" href="gallery.css?v=gallery-flicker-2">
+  <link rel="stylesheet" href="gallery.css?v=gallery-carousel-5">
   <link rel="stylesheet" href="flickering-grid.css?v=gallery-flicker-3">
   <link rel="stylesheet" href="cursor-particles.css">
 </head>
@@ -69,8 +69,15 @@
   <dialog class="photo-lightbox" id="photoLightbox" aria-label="Artwork photo viewer">
     <div class="lightbox-panel">
       <div class="lightbox-toolbar">
-        <p class="lightbox-counter" id="lightboxCounter" aria-live="polite"></p>
         <div class="lightbox-controls">
+          <button type="button" id="zoomPhoto" aria-label="Zoom in" aria-pressed="false" title="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="m15.5 15.5 5 5"/>
+              <path class="zoom-plus" d="M10.5 7.5v6M7.5 10.5h6"/>
+              <path class="zoom-minus" d="M7.5 10.5h6"/>
+            </svg>
+          </button>
           <button type="button" id="closeLightbox" aria-label="Close photo viewer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
@@ -80,13 +87,15 @@
         <button type="button" class="lightbox-arrow" id="previousPhoto" aria-label="Previous photo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>
         </button>
-        <img class="lightbox-image" id="lightboxImage" alt="">
-        <img class="lightbox-image lightbox-image-incoming" id="lightboxIncomingImage" alt="" aria-hidden="true" hidden>
+        <div class="lightbox-carousel-viewport" id="lightboxCarouselViewport">
+          <div class="lightbox-track" id="lightboxTrack"></div>
+        </div>
         <button type="button" class="lightbox-arrow" id="nextPhoto" aria-label="Next photo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
         </button>
       </div>
-      <p class="lightbox-hint">Click the photo to zoom in or out · Scroll to adjust zoom · Drag to pan · Use arrows or swipe to browse</p>
+      <div class="lightbox-dots" id="lightboxDots" role="group" aria-label="Carousel panels" hidden></div>
+      <p class="lightbox-hint">Drag the photo or use the arrows and dots to browse</p>
     </div>
   </dialog>
 
