@@ -489,7 +489,7 @@ const queuedPhotoNavigation = [];
 function cancelCarouselTransition(){
   photoTransitioning = false;
   queuedPhotoNavigation.length = 0;
-  activePhysicalSlide = activePhotos.length > 1 ? activePhotos.length - currentPhoto : 0;
+  activePhysicalSlide = activePhotos.length > 1 ? currentPhoto + 1 : 0;
   lightboxTrack.style.transition = 'none';
   positionCarouselTrack();
   lightboxTrack.offsetWidth;
@@ -529,6 +529,14 @@ function positionCarouselTrack(){
   if (slide){
     lightboxTrack.style.transform = `translate3d(${-slide.offsetLeft}px, 0, 0)`;
   }
+}
+
+function positionCarouselTrackWithoutTransition(){
+  const transition = lightboxTrack.style.transition;
+  lightboxTrack.style.transition = 'none';
+  positionCarouselTrack();
+  lightboxTrack.offsetWidth;
+  lightboxTrack.style.transition = transition;
 }
 
 function updateCarouselIndicators(){
@@ -580,7 +588,7 @@ function createCarouselSlide(photo, photoIndex, clone, physicalIndex){
       setCarouselViewportSize(physicalIndex);
     }
     if (!photoTransitioning){
-      positionCarouselTrack();
+      positionCarouselTrackWithoutTransition();
     }
   });
   image.addEventListener('error', () => {
@@ -600,21 +608,21 @@ function renderCarousel(index){
   lightboxDots.hidden = !hasMultiplePhotos;
   lightboxHint.hidden = !hasMultiplePhotos;
   currentPhoto = normalizePhotoIndex(index);
-  activePhysicalSlide = hasMultiplePhotos ? activePhotos.length - currentPhoto : 0;
+  activePhysicalSlide = hasMultiplePhotos ? currentPhoto + 1 : 0;
 
   if (hasMultiplePhotos){
     const clone = createCarouselSlide(
-      activePhotos[0],
-      0,
+      activePhotos[activePhotos.length - 1],
+      activePhotos.length - 1,
       true,
       0
     );
     lightboxTrack.appendChild(clone);
-    sizeCarouselSlide(clone, activePhotos[0], clone.querySelector('img'));
+    sizeCarouselSlide(clone, activePhotos[activePhotos.length - 1], clone.querySelector('img'));
   }
 
   for (let sequenceIndex = 0; sequenceIndex < activePhotos.length; sequenceIndex += 1){
-    const photoIndex = hasMultiplePhotos ? activePhotos.length - sequenceIndex - 1 : sequenceIndex;
+    const photoIndex = sequenceIndex;
     const photo = activePhotos[photoIndex];
     const physicalIndex = hasMultiplePhotos ? sequenceIndex + 1 : 0;
     const slide = createCarouselSlide(photo, photoIndex, false, physicalIndex);
@@ -636,10 +644,10 @@ function renderCarousel(index){
     }
   });
   if (hasMultiplePhotos){
-    const lastPhoto = activePhotos[activePhotos.length - 1];
-    const clone = createCarouselSlide(lastPhoto, activePhotos.length - 1, true, activePhotos.length + 1);
+    const firstPhoto = activePhotos[0];
+    const clone = createCarouselSlide(firstPhoto, 0, true, activePhotos.length + 1);
     lightboxTrack.appendChild(clone);
-    sizeCarouselSlide(clone, lastPhoto, clone.querySelector('img'));
+    sizeCarouselSlide(clone, firstPhoto, clone.querySelector('img'));
   }
 
   setCarouselViewportSize(activePhysicalSlide);
@@ -688,11 +696,11 @@ function navigateToPhoto(index, direction = 0){
   if (nextPhotoIndex === currentPhoto) return;
 
   const previousPhotoIndex = currentPhoto;
-  let nextPhysicalSlide = activePhotos.length - nextPhotoIndex;
-  if (nextPhotoIndex === 0 && previousPhotoIndex === activePhotos.length - 1){
-    nextPhysicalSlide = 0;
-  } else if (nextPhotoIndex === activePhotos.length - 1 && previousPhotoIndex === 0){
+  let nextPhysicalSlide = nextPhotoIndex + 1;
+  if (direction > 0 && nextPhotoIndex === 0 && previousPhotoIndex === activePhotos.length - 1){
     nextPhysicalSlide = activePhotos.length + 1;
+  } else if (direction < 0 && nextPhotoIndex === activePhotos.length - 1 && previousPhotoIndex === 0){
+    nextPhysicalSlide = 0;
   }
 
   currentPhoto = nextPhotoIndex;
