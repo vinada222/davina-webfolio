@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0F0D0C">
   <title>CSS Project Gallery | Davina's Art</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./photos/palette.png">
-  <link rel="stylesheet" href="gallery.css?v=gallery-carousel-5">
+  <link rel="stylesheet" href="gallery.css?v=gallery-carousel-8">
   <link rel="stylesheet" href="flickering-grid.css?v=gallery-flicker-3">
   <link rel="stylesheet" href="cursor-particles.css">
 </head>
@@ -70,14 +70,6 @@
     <div class="lightbox-panel">
       <div class="lightbox-toolbar">
         <div class="lightbox-controls">
-          <button type="button" id="zoomPhoto" aria-label="Zoom in" aria-pressed="false" title="Zoom in">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5"/>
-              <path d="m15.5 15.5 5 5"/>
-              <path class="zoom-plus" d="M10.5 7.5v6M7.5 10.5h6"/>
-              <path class="zoom-minus" d="M7.5 10.5h6"/>
-            </svg>
-          </button>
           <button type="button" id="closeLightbox" aria-label="Close photo viewer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
@@ -95,12 +87,12 @@
         </button>
       </div>
       <div class="lightbox-dots" id="lightboxDots" role="group" aria-label="Carousel panels" hidden></div>
-      <p class="lightbox-hint">Drag the photo or use the arrows and dots to browse</p>
+      <p class="lightbox-hint" id="lightboxHint">Use the arrows or dots to browse the photos</p>
     </div>
   </dialog>
 
   <script src="flickering-grid.js"></script>
-  <script src="gallery.js"></script>
-  <script src="cursor-particles.js"></script>
+  <script src="gallery.js?v=gallery-carousel-8"></script>
+  <script src="cursor-particles.js?v=gallery-carousel-7"></script>
 </body>
 </html>

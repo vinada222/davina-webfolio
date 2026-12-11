@@ -744,27 +744,6 @@ body.light-mode #closeLightbox:active{
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#zoomPhoto svg{
-  width: 21px;
-  height: 21px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#zoomPhoto .zoom-minus{ display: none; }
-#zoomPhoto.is-zoomed .zoom-plus{ display: none; }
-#zoomPhoto.is-zoomed .zoom-minus{ display: block; }
-#zoomPhoto:disabled,
-#zoomPhoto:disabled:hover,
-#zoomPhoto:disabled:focus-visible{
-  cursor: not-allowed;
-  filter: none;
-  opacity: .5;
-  box-shadow: none;
-  transform: none;
-}
 .lightbox-arrow svg{
   width: 18px;
   height: 18px;
@@ -799,14 +778,6 @@ body.light-mode #closeLightbox:active{
   max-width: calc(96vw - 150px);
   max-height: calc(94dvh - 160px);
   overflow: hidden;
-  touch-action: pan-y;
-}
-.lightbox-carousel-viewport.is-zoomed{
-  cursor: grab;
-  touch-action: none;
-}
-.lightbox-carousel-viewport.is-panning{
-  cursor: grabbing;
 }
 .lightbox-track{
   position: relative;

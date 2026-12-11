@@ -391,6 +391,7 @@ function openPhotoViewer(index, trigger, photos){
   activePhotos = photos;
   renderCarousel(index);
   if (!photoLightbox.open) photoLightbox.showModal();
+  window.dispatchEvent(new Event('photo-lightbox-open'));
   lastPhotoTrigger = trigger;
 }
 
@@ -476,36 +477,23 @@ const lightboxViewer = document.getElementById('lightboxViewer');
 const lightboxCarouselViewport = document.getElementById('lightboxCarouselViewport');
 const lightboxTrack = document.getElementById('lightboxTrack');
 const lightboxDots = document.getElementById('lightboxDots');
+const lightboxHint = document.getElementById('lightboxHint');
 const previousPhotoButton = document.getElementById('previousPhoto');
 const nextPhotoButton = document.getElementById('nextPhoto');
-const zoomPhotoButton = document.getElementById('zoomPhoto');
 let currentPhoto = 0;
 let activePhysicalSlide = 0;
-let zoomLevel = 1;
-let panX = 0;
-let panY = 0;
-let pointerStart = null;
 let lastPhotoTrigger = null;
 let photoTransitioning = false;
 const queuedPhotoNavigation = [];
 
 function cancelCarouselTransition(){
   photoTransitioning = false;
-  pointerStart = null;
   queuedPhotoNavigation.length = 0;
-  zoomLevel = 1;
-  panX = 0;
-  panY = 0;
-  lightboxTrack.querySelectorAll('img').forEach(image => {
-    image.style.transform = '';
-  });
-  zoomPhotoButton.disabled = false;
   activePhysicalSlide = activePhotos.length > 1 ? currentPhoto + 1 : 0;
   lightboxTrack.style.transition = 'none';
   positionCarouselTrack();
   lightboxTrack.offsetWidth;
   lightboxTrack.style.transition = '';
-  updateZoom();
 }
 
 function normalizePhotoIndex(index){
@@ -514,24 +502,6 @@ function normalizePhotoIndex(index){
 
 function getPhysicalSlide(physicalIndex = activePhysicalSlide){
   return lightboxTrack.children[physicalIndex] || null;
-}
-
-function getPhysicalImage(physicalIndex = activePhysicalSlide){
-  return getPhysicalSlide(physicalIndex)?.querySelector('img') || null;
-}
-
-function updateZoom(){
-  const image = getPhysicalImage();
-  if (!image) return;
-  const isZoomed = zoomLevel > 1;
-  image.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
-  lightboxCarouselViewport.classList.toggle('is-zoomed', isZoomed);
-  if (!isZoomed) lightboxCarouselViewport.classList.remove('is-panning');
-  zoomPhotoButton.classList.toggle('is-zoomed', isZoomed);
-  zoomPhotoButton.disabled = photoTransitioning;
-  zoomPhotoButton.setAttribute('aria-pressed', String(isZoomed));
-  zoomPhotoButton.setAttribute('aria-label', isZoomed ? 'Zoom out' : 'Zoom in');
-  zoomPhotoButton.title = isZoomed ? 'Zoom out' : 'Zoom in';
 }
 
 function setCarouselViewportSize(physicalIndex){
@@ -628,6 +598,7 @@ function renderCarousel(index){
   previousPhotoButton.hidden = !hasMultiplePhotos;
   nextPhotoButton.hidden = !hasMultiplePhotos;
   lightboxDots.hidden = !hasMultiplePhotos;
+  lightboxHint.hidden = !hasMultiplePhotos;
   currentPhoto = normalizePhotoIndex(index);
   activePhysicalSlide = hasMultiplePhotos ? currentPhoto + 1 : 0;
 
@@ -671,7 +642,6 @@ function renderCarousel(index){
   lightboxTrack.offsetWidth;
   lightboxTrack.style.transition = '';
   updateCarouselIndicators();
-  updateZoom();
 }
 
 function finishCarouselTransition(){
@@ -690,7 +660,6 @@ function finishCarouselTransition(){
     lightboxTrack.style.transition = '';
   }
   photoTransitioning = false;
-  updateZoom();
   const queuedNavigation = queuedPhotoNavigation.shift();
   if (queuedNavigation && photoLightbox.open){
     navigateToPhoto(queuedNavigation.index, queuedNavigation.direction);
@@ -720,41 +689,26 @@ function navigateToPhoto(index, direction = 0){
     nextPhysicalSlide = 0;
   }
 
-  const currentImage = getPhysicalImage();
-  if (currentImage) currentImage.style.transform = '';
-  zoomLevel = 1;
-  panX = 0;
-  panY = 0;
   currentPhoto = nextPhotoIndex;
   activePhysicalSlide = nextPhysicalSlide;
   updateCarouselIndicators();
   setCarouselViewportSize(activePhysicalSlide);
-  updateZoom();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion){
     lightboxTrack.style.transition = 'none';
     photoTransitioning = true;
-    updateZoom();
     positionCarouselTrack();
     finishCarouselTransition();
     return;
   }
   photoTransitioning = true;
-  updateZoom();
   lightboxTrack.style.transition = '';
   positionCarouselTrack();
 }
 
 previousPhotoButton.addEventListener('click', () => navigateToPhoto(currentPhoto - 1, -1));
 nextPhotoButton.addEventListener('click', () => navigateToPhoto(currentPhoto + 1, 1));
-zoomPhotoButton.addEventListener('click', () => {
-  if (zoomPhotoButton.disabled) return;
-  zoomLevel = zoomLevel > 1 ? 1 : 2;
-  panX = 0;
-  panY = 0;
-  updateZoom();
-});
 document.getElementById('closeLightbox').addEventListener('click', () => photoLightbox.close());
 
 photoLightbox.addEventListener('close', () => {
@@ -774,70 +728,3 @@ photoLightbox.addEventListener('keydown', event => {
   }
 });
 
-lightboxViewer.addEventListener('pointerdown', event => {
-  if (photoTransitioning || event.button !== 0) return;
-  if (event.target instanceof Element && event.target.closest('button')) return;
-  if (!lightboxCarouselViewport.contains(event.target)) return;
-  if (zoomLevel === 1 && activePhotos.length < 2) return;
-  const slide = getPhysicalSlide();
-  if (!slide) return;
-  pointerStart = {
-    mode: zoomLevel > 1 ? 'pan' : 'carousel',
-    x: event.clientX,
-    y: event.clientY,
-    startOffset: -slide.offsetLeft,
-    panX,
-    panY,
-    startedAt: performance.now()
-  };
-  if (pointerStart.mode === 'pan'){
-    lightboxCarouselViewport.classList.add('is-panning');
-  }
-  lightboxViewer.setPointerCapture(event.pointerId);
-});
-lightboxViewer.addEventListener('pointermove', event => {
-  if (!pointerStart) return;
-  const deltaX = event.clientX - pointerStart.x;
-  const deltaY = event.clientY - pointerStart.y;
-  if (pointerStart.mode === 'pan'){
-    const slide = getPhysicalSlide();
-    if (!slide) return;
-    const maxPanX = slide.offsetWidth * (zoomLevel - 1) / 2;
-    const maxPanY = slide.offsetHeight * (zoomLevel - 1) / 2;
-    panX = Math.min(maxPanX, Math.max(-maxPanX, pointerStart.panX + deltaX));
-    panY = Math.min(maxPanY, Math.max(-maxPanY, pointerStart.panY + deltaY));
-    updateZoom();
-    return;
-  }
-  const firstClone = getPhysicalSlide(0);
-  const lastClone = getPhysicalSlide(activePhotos.length + 1);
-  const maxOffset = firstClone ? -firstClone.offsetLeft : 0;
-  const minOffset = lastClone ? -lastClone.offsetLeft : maxOffset;
-  const draggedOffset = Math.min(maxOffset, Math.max(minOffset, pointerStart.startOffset + deltaX));
-  lightboxTrack.style.transition = 'none';
-  lightboxTrack.style.transform = `translate3d(${draggedOffset}px, 0, 0)`;
-});
-function finishPointerNavigation(event, cancelled = false){
-  if (!pointerStart) return;
-  const mode = pointerStart.mode;
-  if (mode === 'pan'){
-    pointerStart = null;
-    lightboxCarouselViewport.classList.remove('is-panning');
-    updateZoom();
-    return;
-  }
-  const deltaX = event.clientX - pointerStart.x;
-  const elapsed = Math.max(1, performance.now() - pointerStart.startedAt);
-  const threshold = Math.max(45, Math.min(120, lightboxCarouselViewport.clientWidth * 0.12));
-  const isFlick = elapsed < 220 && Math.abs(deltaX) > 20 && Math.abs(deltaX) / elapsed > 0.5;
-  pointerStart = null;
-  if (!cancelled && (Math.abs(deltaX) > threshold || isFlick)){
-    const direction = deltaX < 0 ? 1 : -1;
-    navigateToPhoto(currentPhoto + direction, direction);
-  } else {
-    lightboxTrack.style.transition = '';
-    positionCarouselTrack();
-  }
-}
-lightboxViewer.addEventListener('pointerup', event => finishPointerNavigation(event));
-lightboxViewer.addEventListener('pointercancel', event => finishPointerNavigation(event, true));

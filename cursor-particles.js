@@ -3,6 +3,7 @@
   if (!(canvas instanceof HTMLCanvasElement)){
     throw new Error('Cursor particle canvas is missing from this page.');
   }
+  const photoLightbox = document.getElementById('photoLightbox');
 
   const context = canvas.getContext('2d');
   if (!context){
@@ -127,7 +128,23 @@
     }
   }
 
+  function clearParticleTrail(){
+    if (!particles.length && animationFrame === null) return;
+    particles.length = 0;
+    context.clearRect(0, 0, viewportWidth, viewportHeight);
+    if (animationFrame !== null){
+      window.cancelAnimationFrame(animationFrame);
+    }
+    animationFrame = null;
+    lastFrameTime = 0;
+  }
+
   function handleMouseMove(event){
+    if (photoLightbox?.open){
+      clearParticleTrail();
+      return;
+    }
+
     const now = performance.now();
     if (now - lastSpawnTime < spawnInterval) return;
     lastSpawnTime = now;
@@ -144,6 +161,7 @@
 
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas, { passive: true });
+  window.addEventListener('photo-lightbox-open', clearParticleTrail);
 
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
 })();
