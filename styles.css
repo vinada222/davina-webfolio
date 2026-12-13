@@ -1693,11 +1693,11 @@ body.light-mode .certifications-placeholder{
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  transition: border-color .25s ease, transform .25s ease;
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 .footer-cta:hover{
-  border-color: rgba(var(--accent-bright-rgb),0.5);
-  transform: translateY(-2px);
+  border-color: rgba(var(--accent-bright-rgb),0.8);
+  box-shadow: 0 0 10px rgba(var(--accent-bright-rgb),0.35);
 }
 .footer-cta svg{
   width: 15px; height: 15px;

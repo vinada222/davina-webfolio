@@ -26,6 +26,52 @@ function renderProjectGrid(containerId, projects){
       });
     }
 
+    function setupMobileGmailLinks(){
+      const gmailLinks = document.querySelectorAll('.social-icon[aria-label="Gmail"]');
+      const userAgent = navigator.userAgent;
+      const isAndroid = /Android/i.test(userAgent);
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (!isAndroid && !isAppleMobile) return;
+
+      gmailLinks.forEach(link => {
+        link.addEventListener('click', event => {
+          const webComposeUrl = link.href;
+          const recipient = new URL(webComposeUrl).searchParams.get('to');
+          if (!recipient){
+            console.error('Gmail contact link is missing its recipient address.', webComposeUrl);
+            return;
+          }
+
+          event.preventDefault();
+          const appUrl = isAndroid
+            ? `intent://compose?to=${encodeURIComponent(recipient)}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(webComposeUrl)};end`
+            : `googlegmail://co?to=${encodeURIComponent(recipient)}`;
+          let fallbackTimer;
+
+          const cleanUpFallback = () => {
+            window.clearTimeout(fallbackTimer);
+            document.removeEventListener('visibilitychange', handlePageHidden);
+            window.removeEventListener('pagehide', handlePageHidden);
+          };
+          const handlePageHidden = () => {
+            if (document.hidden) cleanUpFallback();
+          };
+
+          fallbackTimer = window.setTimeout(() => {
+            cleanUpFallback();
+            if (!document.hidden) window.location.assign(webComposeUrl);
+          }, 1200);
+          document.addEventListener('visibilitychange', handlePageHidden);
+          window.addEventListener('pagehide', handlePageHidden);
+          window.location.assign(appUrl);
+        });
+      });
+    }
+
+    setupMobileGmailLinks();
+
     //School Organization Works
     renderProjectGrid('projectGrid', [
       {
