@@ -375,6 +375,9 @@ nav a.active::after{
   height: auto;
   border-radius: 12px;
 }
+.gallery-grid-logofolio .gallery-static-image{
+  animation: gallery-reveal .95s cubic-bezier(.22,.9,.32,1) .12s both;
+}
 .gallery-single-photo{
   position: relative;
   isolation: isolate;
