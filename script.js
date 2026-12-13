@@ -26,51 +26,54 @@ function renderProjectGrid(containerId, projects){
       });
     }
 
-    function setupMobileGmailLinks(){
-      const gmailLinks = document.querySelectorAll('.social-icon[aria-label="Gmail"]');
+    function setupEmailLinks(){
+      const emailLinks = document.querySelectorAll('.social-icon[aria-label="Email"]');
       const userAgent = navigator.userAgent;
       const isAndroid = /Android/i.test(userAgent);
       const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent)
         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isMobile = isAndroid || isAppleMobile;
 
-      if (!isAndroid && !isAppleMobile) return;
+      if (!isMobile) return;
 
-      gmailLinks.forEach(link => {
-        link.addEventListener('click', event => {
+      emailLinks.forEach(link => {
+        const recipient = new URL(link.href).searchParams.get('to');
+        if (!recipient){
+          console.error('Email contact link is missing its recipient address.', link.href);
+          return;
+        }
+
+        link.removeAttribute('target');
+        if (isAndroid){
+          link.href = `intent://compose?to=${encodeURIComponent(recipient)}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(link.href)};end`;
+        } else if (isAppleMobile){
           const webComposeUrl = link.href;
-          const recipient = new URL(webComposeUrl).searchParams.get('to');
-          if (!recipient){
-            console.error('Gmail contact link is missing its recipient address.', webComposeUrl);
-            return;
-          }
+          link.href = `googlegmail://co?to=${encodeURIComponent(recipient)}`;
+          link.addEventListener('click', () => {
+            let fallbackTimer;
+            const cleanUpFallback = () => {
+              window.clearTimeout(fallbackTimer);
+              document.removeEventListener('visibilitychange', handlePageHidden);
+              window.removeEventListener('pagehide', handlePageHidden);
+            };
+            const handlePageHidden = () => {
+              if (document.hidden) cleanUpFallback();
+            };
 
-          event.preventDefault();
-          const appUrl = isAndroid
-            ? `intent://compose?to=${encodeURIComponent(recipient)}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(webComposeUrl)};end`
-            : `googlegmail://co?to=${encodeURIComponent(recipient)}`;
-          let fallbackTimer;
-
-          const cleanUpFallback = () => {
-            window.clearTimeout(fallbackTimer);
-            document.removeEventListener('visibilitychange', handlePageHidden);
-            window.removeEventListener('pagehide', handlePageHidden);
-          };
-          const handlePageHidden = () => {
-            if (document.hidden) cleanUpFallback();
-          };
-
-          fallbackTimer = window.setTimeout(() => {
-            cleanUpFallback();
-            if (!document.hidden) window.location.assign(webComposeUrl);
-          }, 1200);
-          document.addEventListener('visibilitychange', handlePageHidden);
-          window.addEventListener('pagehide', handlePageHidden);
-          window.location.assign(appUrl);
-        });
+            fallbackTimer = window.setTimeout(() => {
+              cleanUpFallback();
+              if (!document.hidden) window.location.assign(webComposeUrl);
+            }, 1200);
+            document.addEventListener('visibilitychange', handlePageHidden);
+            window.addEventListener('pagehide', handlePageHidden);
+          });
+        } else {
+          link.href = `mailto:${recipient}`;
+        }
       });
     }
 
-    setupMobileGmailLinks();
+    setupEmailLinks();
 
     //School Organization Works
     renderProjectGrid('projectGrid', [
