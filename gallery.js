@@ -6,6 +6,20 @@ const galleryProjects = {
     panelEyebrow: "SCHOOL ORGANIZATION WORKS",
     panelHeading: "School Publication Materials, Mockups, & Posters"
   },
+  'css-logofolio': {
+    title: "Computer Students' Society",
+    desc: "Logo design and brand identity for the Computer Students' Society.",
+    category: "Logo Design & Brand Identity",
+    panelEyebrow: "LOGOFOLIO",
+    panelHeading: "Computer Students' Society"
+  },
+  'gailcast-logofolio': {
+    title: "Gailcast",
+    desc: "Logo design and brand identity for Gailcast.",
+    category: "Logo Design & Brand Identity",
+    panelEyebrow: "LOGOFOLIO",
+    panelHeading: "Gailcast"
+  },
   'creative-compositing': {
     title: "Creative Compositing & Manipulation",
     projectLabel: "Computer Students' Society (CSS)",
@@ -130,6 +144,9 @@ if (project.category){
 }
 
 const galleryGrid = document.getElementById('galleryGrid');
+if (projectId === 'css-logofolio' || projectId === 'gailcast-logofolio'){
+  galleryGrid.classList.add('gallery-grid-logofolio');
+}
 if (projectId === 'neosense'){
   galleryGrid.classList.add('gallery-grid-neosense');
 }
@@ -375,8 +392,40 @@ const beautyPoutArtworks = [
   }
 ];
 
+const cssLogofolioArtworks = [
+  {
+    layout: 'single-static',
+    photos: [
+      {
+        src: './photos/gallery-thumbnails/CSS_Logofolio.png',
+        thumbnailSrc: './photos/gallery-thumbnails/CSS_Logofolio.png',
+        alt: "Computer Students' Society logo and brand identity board",
+        width: 2199,
+        height: 3004
+      }
+    ]
+  }
+];
+
+const gailcastLogofolioArtworks = [
+  {
+    layout: 'single-static',
+    photos: [
+      {
+        src: './photos/gallery-thumbnails/Gailcast_Logofolio.png',
+        thumbnailSrc: './photos/gallery-thumbnails/Gailcast_Logofolio.png',
+        alt: 'Gailcast logo and brand identity board',
+        width: 2199,
+        height: 2754
+      }
+    ]
+  }
+];
+
 const artworkSets = {
   css: schoolOrganizationArtworks,
+  'css-logofolio': cssLogofolioArtworks,
+  'gailcast-logofolio': gailcastLogofolioArtworks,
   'creative-compositing': creativeCompositingArtworks,
   neosense: neosenseArtworks,
   jkopi: jkopiArtworks,
@@ -452,6 +501,17 @@ artworks.forEach((artwork, artworkIndex) => {
       ));
     });
     card.appendChild(stage);
+  } else if (artwork.layout === 'single-static'){
+    const image = document.createElement('img');
+    image.className = 'gallery-static-image';
+    image.src = artwork.photos[0].src;
+    image.alt = artwork.photos[0].alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error', () => {
+      console.error('Gallery image could not be loaded.', image.currentSrc || image.src);
+    });
+    card.appendChild(image);
   } else {
     if (artwork.preserveAspectRatio){
       card.classList.add('gallery-single-natural');

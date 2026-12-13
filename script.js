@@ -76,8 +76,22 @@ function renderProjectGrid(containerId, projects){
 
     // IMAGE SLOTS: 3 best logos
     renderProjectGrid('projectGrid3', [
-      { title: "Gailcast", desc: "Beauty & Wellness E-Commerce Website", img: "./photos/Gailcast.png" },
-      { title: "Computer Students' Society", desc: "Redesigned logo and brand identity (2025).", img: "./photos/CSSLOGOORG.jpg" }
+      {
+        title: "Gailcast",
+        desc: "Beauty & Wellness E-Commerce Website",
+        img: "./photos/Gailcast.png",
+        detail: {
+          id: "gailcast-logofolio"
+        }
+      },
+      {
+        title: "Computer Students' Society",
+        desc: "Redesigned logo and brand identity (2025).",
+        img: "./photos/CSSLOGOORG.jpg",
+        detail: {
+          id: "css-logofolio"
+        }
+      }
     ]);
 
     const projectFilterButtons = document.querySelectorAll('.project-filters [data-project-filter]');

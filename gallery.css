@@ -326,6 +326,9 @@ nav a.active::after{
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+.gallery-grid-logofolio{
+  grid-template-columns: minmax(0, 1fr);
+}
 .gallery-grid-beauty-pout{
   gap: 28px;
 }
@@ -365,6 +368,12 @@ nav a.active::after{
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+}
+.gallery-static-image{
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
 }
 .gallery-single-photo{
   position: relative;
